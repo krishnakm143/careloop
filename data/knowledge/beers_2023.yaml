@@ -1,0 +1,526 @@
+version: 1
+generated: '2026-11-27'
+generator: scripts/build_knowledge.py
+disclaimer: Curated decision-support subset for CareLoop demos; not a complete drug-interaction compendium. Verify
+  against current labeling and clinical judgement.
+source:
+  kind: pubmed
+  id: '37139824'
+  url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+  title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication use
+    in older adults.
+  journal: J Am Geriatr Soc
+  year: 2023
+  retrieved: '2026-11-27'
+min_age: 65
+entries:
+- id: first-gen-antihistamines
+  label: First-generation antihistamines
+  ingredients:
+  - diphenhydramine
+  - hydroxyzine
+  - chlorpheniramine
+  - promethazine
+  - meclizine
+  - doxylamine
+  - cyproheptadine
+  - dimenhydrinate
+  - brompheniramine
+  - carbinoxamine
+  - clemastine
+  - triprolidine
+  - dexchlorpheniramine
+  atc:
+  - R06AA
+  - R06AB
+  - R06AD
+  - R06AE05
+  recommendation: Avoid.
+  rationale: 'Highly anticholinergic; reduced clearance with age: confusion, dry mouth, constipation, falls.'
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: benzodiazepines
+  label: Benzodiazepines
+  ingredients:
+  - alprazolam
+  - lorazepam
+  - diazepam
+  - clonazepam
+  - temazepam
+  - chlordiazepoxide
+  - triazolam
+  - clorazepate
+  - oxazepam
+  - estazolam
+  - midazolam
+  atc:
+  - N05BA
+  - N05CD
+  recommendation: Avoid.
+  rationale: 'Increased sensitivity and slower metabolism: cognitive impairment, delirium, falls, fractures, motor-vehicle
+    crashes.'
+  condition: null
+  severity: high
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: z-drugs
+  label: Nonbenzodiazepine hypnotics (Z-drugs)
+  ingredients:
+  - zolpidem
+  - eszopiclone
+  - zaleplon
+  atc:
+  - N05CF
+  recommendation: Avoid.
+  rationale: Adverse events similar to benzodiazepines (delirium, falls, fractures) with minimal improvement in
+    sleep.
+  condition: null
+  severity: high
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: muscle-relaxants
+  label: Skeletal muscle relaxants
+  ingredients:
+  - cyclobenzaprine
+  - methocarbamol
+  - carisoprodol
+  - metaxalone
+  - orphenadrine
+  - chlorzoxazone
+  atc:
+  - M03BA
+  - M03BB
+  - M03BC
+  - M03BX08
+  recommendation: Avoid.
+  rationale: Poorly tolerated (anticholinergic effects, sedation, fracture risk); effectiveness at tolerated doses
+    is questionable.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: tertiary-tca
+  label: Tricyclic antidepressants (highly anticholinergic)
+  ingredients:
+  - amitriptyline
+  - imipramine
+  - clomipramine
+  - doxepin
+  - desipramine
+  - nortriptyline
+  - protriptyline
+  - trimipramine
+  atc:
+  - N06AA
+  recommendation: Avoid (doxepin <= 6 mg/day is acceptable).
+  rationale: Highly anticholinergic, sedating; orthostatic hypotension.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: sulfonylureas
+  label: Sulfonylureas (all)
+  ingredients:
+  - glyburide
+  - glimepiride
+  - glipizide
+  - glibenclamide
+  - tolbutamide
+  atc:
+  - A10BB
+  recommendation: Avoid as first- or second-line monotherapy or add-on unless substantial barriers to metformin,
+    GLP-1 RA or SGLT2i.
+  rationale: Higher risk of cardiovascular events, all-cause mortality and hypoglycaemia; long-acting agents (glyburide,
+    glimepiride) carry the highest risk.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: nsaids-chronic
+  label: Non-COX-selective NSAIDs (oral)
+  ingredients:
+  - ibuprofen
+  - naproxen
+  - diclofenac
+  - meloxicam
+  - indomethacin
+  - ketorolac
+  - etodolac
+  - nabumetone
+  - piroxicam
+  - ketoprofen
+  - sulindac
+  - diflunisal
+  - oxaprozin
+  - flurbiprofen
+  atc:
+  - M01AB
+  - M01AC
+  - M01AE
+  - M01AX
+  recommendation: Avoid chronic use unless other alternatives are not effective and a gastroprotective agent can
+    be taken; avoid with CrCl < 30.
+  rationale: GI bleeding/peptic ulcer risk in high-risk groups (age > 75, anticoagulants, antiplatelets, corticosteroids);
+    can raise BP and induce kidney injury.
+  condition: null
+  severity: high
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: ppi-long-term
+  label: Proton-pump inhibitors
+  ingredients:
+  - omeprazole
+  - esomeprazole
+  - pantoprazole
+  - lansoprazole
+  - rabeprazole
+  - dexlansoprazole
+  atc:
+  - A02BC
+  recommendation: Avoid scheduled use > 8 weeks unless high-risk (oral corticosteroids, chronic NSAID use), erosive
+    esophagitis, Barrett's or demonstrated need.
+  rationale: Risk of C. difficile infection, pneumonia, GI malignancy, bone loss and fractures.
+  condition: duration > 8 weeks
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: aspirin-primary-prevention
+  label: Aspirin for primary prevention of CVD
+  ingredients:
+  - aspirin
+  atc:
+  - B01AC06
+  - N02BA01
+  recommendation: Avoid starting aspirin for primary prevention; consider deprescribing in those already taking
+    it for primary prevention.
+  rationale: Risk of major bleeding increases markedly with age; lack of net benefit for primary prevention.
+  condition: only when there is no established ASCVD (secondary-prevention use is appropriate)
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: warfarin-initial
+  label: Warfarin (as initial therapy)
+  ingredients:
+  - warfarin
+  atc:
+  - B01AA03
+  recommendation: Avoid starting warfarin as first-line therapy for VTE or non-valvular AF unless DOACs are contraindicated
+    or there are substantial barriers.
+  rationale: Higher risk of major and intracranial bleeding than DOACs, similar or lower effectiveness; continuing
+    in patients well controlled on warfarin may be reasonable.
+  condition: initiation
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: rivaroxaban-long-term
+  label: Rivaroxaban (long-term AF/VTE)
+  ingredients:
+  - rivaroxaban
+  atc:
+  - B01AF01
+  recommendation: Avoid for long-term treatment of non-valvular AF or VTE in favour of safer anticoagulant alternatives
+    (e.g. apixaban).
+  rationale: Higher risk of major and GI bleeding in older adults than other DOACs, particularly apixaban.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: dabigatran-caution
+  label: Dabigatran
+  ingredients:
+  - dabigatran
+  atc:
+  - B01AE07
+  recommendation: Use with caution.
+  rationale: Increased risk of GI bleeding compared with warfarin and other DOACs in older adults; avoid if CrCl
+    < 30.
+  condition: null
+  severity: info
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: metoclopramide
+  label: Metoclopramide
+  ingredients:
+  - metoclopramide
+  atc:
+  - A03FA01
+  recommendation: Avoid unless for gastroparesis, with duration not exceeding 12 weeks.
+  rationale: Can cause extrapyramidal effects including tardive dyskinesia; risk greater in frail older adults.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: meperidine
+  label: Meperidine
+  ingredients:
+  - meperidine
+  - pethidine
+  atc:
+  - N02AB02
+  recommendation: Avoid, especially in chronic kidney disease.
+  rationale: Oral analgesic not effective at commonly used doses; neurotoxic metabolite (normeperidine) may cause
+    delirium.
+  condition: null
+  severity: high
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: estrogens
+  label: Estrogens (oral and transdermal)
+  ingredients:
+  - estradiol
+  - conjugated estrogens
+  - estrogens, conjugated
+  - esterified estrogens
+  - estropipate
+  atc:
+  - G03CA
+  - G03CX
+  recommendation: Avoid systemic estrogen (vaginal low-dose is acceptable).
+  rationale: Evidence of carcinogenic potential (breast and endometrium); lack of cardioprotection and cognitive
+    protection in older women.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: megestrol
+  label: Megestrol
+  ingredients:
+  - megestrol
+  atc:
+  - L02AB01
+  - G03AC05
+  recommendation: Avoid.
+  rationale: Minimal effect on weight; increases risk of thrombotic events and possibly death.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: antipsychotics
+  label: Antipsychotics (first and second generation)
+  ingredients:
+  - haloperidol
+  - quetiapine
+  - olanzapine
+  - risperidone
+  - aripiprazole
+  - ziprasidone
+  - chlorpromazine
+  - lurasidone
+  - clozapine
+  - paliperidone
+  atc:
+  - N05A
+  recommendation: Avoid, except for schizophrenia, bipolar disorder, adjunct for major depression, or short-term
+    antiemetic use.
+  rationale: Increased risk of stroke, cognitive decline and mortality in persons with dementia.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: digoxin-first-line
+  label: Digoxin
+  ingredients:
+  - digoxin
+  atc:
+  - C01AA05
+  recommendation: Avoid as first-line therapy for AF or heart failure; if used, avoid doses > 0.125 mg/day.
+  rationale: Decreased renal clearance increases toxicity risk; higher doses give no additional benefit.
+  condition: dose > 0.125 mg/day
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: nitrofurantoin
+  label: Nitrofurantoin
+  ingredients:
+  - nitrofurantoin
+  atc:
+  - J01XE01
+  recommendation: Avoid in individuals with CrCl < 30 mL/min or for long-term suppression.
+  rationale: Potential for pulmonary toxicity, hepatotoxicity and peripheral neuropathy; safer alternatives available.
+  condition: null
+  severity: warn
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'
+- id: opioid-benzo-combo
+  label: Opioids combined with benzodiazepines
+  ingredients:
+  - oxycodone
+  - hydrocodone
+  - morphine
+  - fentanyl
+  - hydromorphone
+  - tramadol
+  - codeine
+  - methadone
+  - tapentadol
+  - oxymorphone
+  atc:
+  - N02A
+  recommendation: Avoid concurrent opioid and benzodiazepine (or gabapentinoid) use.
+  rationale: Increased risk of overdose and respiratory depression.
+  condition: only with concurrent benzodiazepine or gabapentinoid
+  severity: high
+  min_age: 65
+  citations:
+  - kind: pubmed
+    id: '37139824'
+    url: https://pubmed.ncbi.nlm.nih.gov/37139824/
+    title: American Geriatrics Society 2023 updated AGS Beers Criteria® for potentially inappropriate medication
+      use in older adults.
+    journal: J Am Geriatr Soc
+    year: 2023
+    retrieved: '2026-11-27'

@@ -1,0 +1,233 @@
+{
+  "source": "https://raw.githubusercontent.com/synthetichealth/synthea-sample-data/main/downloads/latest/synthea_sample_data_fhir_latest.zip",
+  "fhir_version": "R4",
+  "generator": "Synthea (synthetichealth/synthea)",
+  "license": "Apache-2.0",
+  "recent_history_from": "2023-01-01",
+  "patients": [
+    {
+      "patient_id": "5023649c-df68-3e03-8b3a-a6836cc42c39",
+      "file": "5023649c-df68-3e03-8b3a-a6836cc42c39.json",
+      "birth_date": "1942-09-03",
+      "age_at_build": 84,
+      "sex": "male",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "History of coronary artery bypass grafting (situation)",
+        "Hyperlipidemia (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Osteoarthritis of knee (disorder)",
+        "Prediabetes (finding)",
+        "Proteinuria due to type 2 diabetes mellitus (disorder)"
+      ],
+      "active_med_count": 9,
+      "resource_count": 2556
+    },
+    {
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "file": "97983629-5546-c21b-9e5a-3b72e7ea4ce3.json",
+      "birth_date": "1935-02-20",
+      "age_at_build": 91,
+      "sex": "female",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "Hyperlipidemia (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Prediabetes (finding)",
+        "Proteinuria due to type 2 diabetes mellitus (disorder)"
+      ],
+      "active_med_count": 12,
+      "resource_count": 1068
+    },
+    {
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "file": "023d1fdc-faa0-dd49-bb75-95de866a3c67.json",
+      "birth_date": "1968-06-21",
+      "age_at_build": 58,
+      "sex": "male",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Diabetes mellitus type 2 (disorder)",
+        "Essential hypertension (disorder)",
+        "Hyperlipidemia (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Metabolic syndrome X (disorder)"
+      ],
+      "active_med_count": 8,
+      "resource_count": 382
+    },
+    {
+      "patient_id": "843db947-4ffd-6f60-2ed0-8c1bbb286070",
+      "file": "843db947-4ffd-6f60-2ed0-8c1bbb286070.json",
+      "birth_date": "1971-03-04",
+      "age_at_build": 55,
+      "sex": "male",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Chronic kidney disease stage 1 (disorder)",
+        "Chronic kidney disease stage 2 (disorder)",
+        "Chronic kidney disease stage 3 (disorder)",
+        "Diabetes mellitus type 2 (disorder)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Proteinuria due to type 2 diabetes mellitus (disorder)"
+      ],
+      "active_med_count": 7,
+      "resource_count": 1978
+    },
+    {
+      "patient_id": "9bcae05d-d7d3-9414-01d5-2f83c6d45e82",
+      "file": "9bcae05d-d7d3-9414-01d5-2f83c6d45e82.json",
+      "birth_date": "1944-09-26",
+      "age_at_build": 82,
+      "sex": "female",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Proteinuria due to type 2 diabetes mellitus (disorder)"
+      ],
+      "active_med_count": 11,
+      "resource_count": 1413
+    },
+    {
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "file": "2163d940-1786-5e9d-0b7b-7ceaa8dec213.json",
+      "birth_date": "1967-10-10",
+      "age_at_build": 59,
+      "sex": "male",
+      "key_conditions": [
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Diabetes mellitus type 2 (disorder)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Microalbuminuria due to type 2 diabetes mellitus (disorder)",
+        "Proteinuria due to type 2 diabetes mellitus (disorder)"
+      ],
+      "active_med_count": 5,
+      "resource_count": 516
+    },
+    {
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "file": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3.json",
+      "birth_date": "1968-10-24",
+      "age_at_build": 58,
+      "sex": "male",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Chronic congestive heart failure (disorder)",
+        "Ischemic heart disease (disorder)"
+      ],
+      "active_med_count": 15,
+      "resource_count": 734
+    },
+    {
+      "patient_id": "d7505dab-cdcb-921e-2531-ecc435dfe435",
+      "file": "d7505dab-cdcb-921e-2531-ecc435dfe435.json",
+      "birth_date": "1965-11-18",
+      "age_at_build": 61,
+      "sex": "male",
+      "key_conditions": [
+        "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+        "Essential hypertension (disorder)",
+        "Ischemic heart disease (disorder)",
+        "Osteoarthritis of hip (disorder)"
+      ],
+      "active_med_count": 14,
+      "resource_count": 299
+    },
+    {
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "file": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8.json",
+      "birth_date": "1958-08-14",
+      "age_at_build": 68,
+      "sex": "male",
+      "key_conditions": [
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Essential hypertension (disorder)",
+        "Hyperlipidemia (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Osteoarthritis of knee (disorder)",
+        "Prediabetes (finding)"
+      ],
+      "active_med_count": 5,
+      "resource_count": 421
+    },
+    {
+      "patient_id": "4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+      "file": "4f85a662-02cf-46e4-7f84-3c6838f2b51b.json",
+      "birth_date": "1971-10-31",
+      "age_at_build": 55,
+      "sex": "female",
+      "key_conditions": [
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Essential hypertension (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Osteoarthritis of hip (disorder)",
+        "Prediabetes (finding)"
+      ],
+      "active_med_count": 4,
+      "resource_count": 301
+    },
+    {
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "file": "a46f1644-55f9-9e9e-440d-9246e698386c.json",
+      "birth_date": "1964-08-02",
+      "age_at_build": 62,
+      "sex": "female",
+      "key_conditions": [
+        "Anemia (disorder)",
+        "Body mass index 30+ - obesity (finding)",
+        "Diabetes mellitus type 2 (disorder)",
+        "Essential hypertension (disorder)",
+        "Metabolic syndrome X (disorder)",
+        "Osteoarthritis of knee (disorder)",
+        "Prediabetes (finding)"
+      ],
+      "active_med_count": 3,
+      "resource_count": 359
+    },
+    {
+      "patient_id": "383d3d0a-ae73-0904-9305-7faed49d61fc",
+      "file": "383d3d0a-ae73-0904-9305-7faed49d61fc.json",
+      "birth_date": "1956-05-25",
+      "age_at_build": 70,
+      "sex": "male",
+      "key_conditions": [
+        "Chronic kidney disease stage 1 (disorder)",
+        "Disorder of kidney due to diabetes mellitus (disorder)",
+        "Essential hypertension (disorder)",
+        "Osteoarthritis of knee (disorder)"
+      ],
+      "active_med_count": 4,
+      "resource_count": 790
+    }
+  ]
+}

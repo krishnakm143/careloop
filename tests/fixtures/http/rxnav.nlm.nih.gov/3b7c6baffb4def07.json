@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"https://rxnav.nlm.nih.gov/REST/spellingsuggestions.json","params":{"name":"metfromin"}},"status":200,"headers":{"content-type":"application/json;charset=utf-8"},"recorded_at":"2026-11-28T03:11:15Z","body":{"suggestionGroup":{"name":null,"suggestionList":{"suggestion":["merbromin","metformin"]}}}}

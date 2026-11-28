@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"https://rxnav.nlm.nih.gov/REST/approximateTerm.json","params":{"maxEntries":"5","option":"1","term":"xyzzyq"}},"status":200,"headers":{"content-type":"application/json;charset=utf-8"},"recorded_at":"2026-11-28T03:11:10Z","body":{"approximateGroup":{"inputTerm":null}}}

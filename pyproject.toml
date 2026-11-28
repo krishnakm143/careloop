@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "careloop"
+version = "0.1.0"
+description = "Persistent, clinician-in-the-loop healthcare AI agents on LangGraph, FHIR and MCP"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Udit Mishra" }]
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6", "httpx>=0.27", "numpy>=1.26", "scikit-learn>=1.4",
+  "pyyaml>=6", "langgraph>=0.2", "langgraph-checkpoint-sqlite>=2", "langgraph-checkpoint-postgres>=2",
+  "psycopg[binary]>=3.1", "anthropic>=0.70", "mcp>=1.2", "apscheduler>=3.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/krishnakm143/careloop"
+Repository = "https://github.com/krishnakm143/careloop"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5"]
+
+[project.scripts]
+careloop = "careloop.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/careloop"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["src/careloop/llm.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: needs DATABASE_URL (Postgres + pgvector)", "live: hits real external APIs"]

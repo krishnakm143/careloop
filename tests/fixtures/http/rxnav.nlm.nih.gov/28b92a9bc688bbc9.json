@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"https://rxnav.nlm.nih.gov/REST/rxcui.json","params":{"name":"Acetaminophen 325 MG / Oxycodone Hydrochloride 10 MG Oral Tablet","search":"2"}},"status":200,"headers":{"content-type":"application/json;charset=utf-8"},"recorded_at":"2026-11-28T03:11:09Z","body":{"idGroup":{"rxnormId":["1049214"]}}}

@@ -1,0 +1,448 @@
+version: 1
+generated: '2026-11-27'
+generator: scripts/build_knowledge.py
+disclaimer: Curated decision-support subset for CareLoop demos; not a complete drug-interaction compendium. Verify
+  against current labeling and clinical judgement.
+note: Labels define thresholds by CrCl (Cockcroft-Gault) for most drugs; CareLoop applies them to the latest eGFR
+  Observation as an approximation and says so in each finding.
+drugs:
+- drug: metformin
+  ingredients:
+  - metformin
+  metric: eGFR
+  rules:
+  - below: 30
+    action: Contraindicated (eGFR < 30 mL/min/1.73 m2). Stop metformin.
+    severity: critical
+  - below: 45
+    at_or_above: 30
+    action: Do not initiate; if already taking, assess benefit-risk of continuing.
+    severity: warn
+  citations:
+  - kind: openfda
+    id: ed31c155-9876-4140-afa7-5588f66b9e49
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ed31c155-9876-4140-afa7-5588f66b9e49
+    drug: metformin
+    section: renal
+    label_title: 'FDA label: Metformin Hydrochloride (20261118)'
+    effective_time: '20261118'
+    quote: '…CATIONS Metformin hydrochloride extended-release tablets are contraindicated in patients with: Severe
+      renal impairment (eGFR below 30 mL/min/1.73 m 2 ) [ see Warnings and Precautions ( 5.1 ) ]. Severe renal impairment
+      (e GFR below 30 mL/min/1.73 m 2 ) ( 4 , 5.1 ) Hypersens…'
+    retrieved: '2026-11-27'
+- drug: rivaroxaban
+  ingredients:
+  - rivaroxaban
+  metric: CrCl
+  rules:
+  - below: 50
+    at_or_above: 30
+    action: 'Non-valvular AF: reduce to 15 mg once daily with the evening meal.'
+    severity: warn
+  - below: 30
+    action: 'Severe renal impairment: limited data; avoid if CrCl < 15 mL/min (see label 8.6).'
+    severity: high
+  citations:
+  - kind: openfda
+    id: d0e105f6-28f3-45ee-83bd-7d458835242b
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b
+    drug: rivaroxaban
+    section: dosage_and_administration
+    label_title: 'FDA label: Rivaroxaban (20260812)'
+    effective_time: '20260812'
+    quote: … expected to result in serum concentrations of rivaroxaban similar to those in patients with moderate
+      renal impairment (CrCl 30 to <50 mL/min) [see Use in Specific Populations (8.6) ] . 15 mg once daily Take
+      with evening meal Treatment of DVT and/or PE CrCl ≥15 mL/min 15 mg twice daily ▼ after 21 days, transition
+      to ▼ 20 mg once daily Take …
+    retrieved: '2026-11-27'
+- drug: dabigatran
+  ingredients:
+  - dabigatran
+  metric: CrCl
+  rules:
+  - below: 30
+    at_or_above: 15
+    action: 'Non-valvular AF: 75 mg twice daily; avoid for VTE treatment.'
+    severity: high
+  - below: 15
+    action: Dosing recommendations cannot be provided (CrCl < 15 mL/min or dialysis); avoid.
+    severity: critical
+  citations:
+  - kind: openfda
+    id: e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a
+    drug: dabigatran
+    section: dosage_and_administration
+    label_title: 'FDA label: Dabigatran Etexilate (20261106)'
+    effective_time: '20261106'
+    quote: '…llation in Adult Patients: o For patients with CrCl > 30 mL/min: 150 mg orally, twice daily ( 2.2 )
+      o For patients with CrCl 15 to 30 mL/min: 75 mg orally, twice daily ( 2.2 ) • Treatment of DVT and PE in Adult
+      Patients: o For patients with CrCl > 30 mL/min: 150 mg orally, twice daily a…'
+    retrieved: '2026-11-27'
+- drug: edoxaban
+  ingredients:
+  - edoxaban
+  metric: CrCl
+  rules:
+  - below: 50
+    at_or_above: 15
+    action: Reduce dose to 30 mg once daily.
+    severity: warn
+  - below: 15
+    action: Not recommended (CrCl < 15 mL/min).
+    severity: high
+  citations:
+  - kind: openfda
+    id: e77d3400-56ad-11e3-949a-0800200c9a66
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66
+    drug: edoxaban
+    section: renal
+    label_title: 'FDA label: Edoxaban Tosylate (20250710)'
+    effective_time: '20250710'
+    quote: '…f ischemic stroke with SAVAYSA 60 mg daily compared to patients treated with warfarin. ( 8.2 ) Impaired
+      renal function (CrCL 15 to 50 mL/min): Reduce dose ( 2.1 , 2.2 , 8.6 ) Moderate or severe hepatic impairment:
+      Not recommended ( 8.7 ) 8.1 Pregnancy Risk Summary Availabl…'
+    retrieved: '2026-11-27'
+- drug: apixaban
+  ingredients:
+  - apixaban
+  metric: SCr/age/weight
+  note: The label reduces the AF dose on serum creatinine >= 1.5 mg/dL plus age >= 80 or weight <= 60 kg, not on
+    eGFR; CareLoop uses eGFR < 30 only as a trigger to review those criteria.
+  rules:
+  - below: 30
+    action: 'Review dose-reduction criteria (any 2 of: age >= 80 y, weight <= 60 kg, serum creatinine >= 1.5 mg/dL
+      -> 2.5 mg twice daily).'
+    severity: warn
+  citations:
+  - kind: openfda
+    id: 41a133ef-e461-48ad-8221-b735bdd0ec25
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41a133ef-e461-48ad-8221-b735bdd0ec25
+    drug: apixaban
+    section: renal
+    label_title: 'FDA label: Apixaban (20260924)'
+    effective_time: '20260924'
+    quote: '… [see Dosage and Administration (2.1) ] : age greater than or equal to 80 years body weight less than
+      or equal to 60 kg serum creatinine greater than or equal to 1.5 mg/dL Patients with End-Stage Renal Disease
+      on Dialysis Clinical efficacy and safety studies with ELIQUIS did not enroll patients with end-…'
+    retrieved: '2026-11-27'
+- drug: enoxaparin
+  ingredients:
+  - enoxaparin
+  metric: CrCl
+  rules:
+  - below: 30
+    action: Reduce dose (e.g. 1 mg/kg once daily for treatment; 30 mg once daily for prophylaxis).
+    severity: high
+  citations:
+  - kind: openfda
+    id: 9e2875df-0f0c-46ec-990f-69108f383f58
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9e2875df-0f0c-46ec-990f-69108f383f58
+    drug: enoxaparin
+    section: renal
+    label_title: 'FDA label: Enoxaparin Sodium (20261012)'
+    effective_time: '20261012'
+    quote: For patients with creatinine clearance <30mL/minute, additional considerations are necessary because
+      elimination of Enoxaparin Sodium Injection is more prolonged; consider doubling t…
+    retrieved: '2026-11-27'
+- drug: gabapentin
+  ingredients:
+  - gabapentin
+  metric: CrCl
+  rules:
+  - below: 60
+    at_or_above: 30
+    action: Reduce total daily dose (400-1400 mg/day in 2 divided doses).
+    severity: warn
+  - below: 30
+    at_or_above: 15
+    action: Reduce to 200-700 mg/day once daily.
+    severity: high
+  - below: 15
+    action: Reduce to 100-300 mg/day; supplemental dose after haemodialysis.
+    severity: high
+  citations:
+  - kind: openfda
+    id: 3f1535d9-6c3b-4355-a2ef-eb6ee33054a5
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3f1535d9-6c3b-4355-a2ef-eb6ee33054a5
+    drug: gabapentin
+    section: renal
+    label_title: 'FDA label: Gabapentin (20261116)'
+    effective_time: '20261116'
+    quote: …sis dose administered after each 4 hours of hemodialysis as indicated in the lower portion of the table.
+      Renal Function Creatinine Clearance (mL/min) Total Daily Dose Range (mg/day) Dose Regimen (mg) ≥ 60 900 to
+      3600 300 TID 400 TID 600 TID 800 TID 1200 TID >30 to 59 400 to 1400 200 BID 300 BID 400 BID 500 BID 700 BID
+      >15 to 29 200 to 700 200 QD 300 QD 400 …
+    retrieved: '2026-11-27'
+- drug: pregabalin
+  ingredients:
+  - pregabalin
+  metric: CrCl
+  rules:
+  - below: 60
+    action: Reduce dose according to creatinine clearance (label table).
+    severity: warn
+  citations:
+  - kind: openfda
+    id: d2804923-a466-6dc6-e053-2a95a90a4182
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d2804923-a466-6dc6-e053-2a95a90a4182
+    drug: pregabalin
+    section: renal
+    label_title: 'FDA label: Pregabalin (20261120)'
+    effective_time: '20261120'
+    quote: … in Adults The maximum recommended dose of pregabalin capsule is 100 mg three times a day (300 mg/day)
+      in patients with creatinine clearance of at least 60 mL/min. In view of the dose-dependent adverse reactions,
+      treatment with doses above 300 mg/day is not recommended [see ADVERSE REACTIONS (6…
+    retrieved: '2026-11-27'
+- drug: nitrofurantoin
+  ingredients:
+  - nitrofurantoin
+  metric: CrCl
+  rules:
+  - below: 60
+    action: 'Label contraindication (anuria, oliguria or significant renal impairment, CrCl < 60 mL/min); Beers
+      2023: avoid if CrCl < 30.'
+    severity: high
+  citations:
+  - kind: openfda
+    id: 37606c6f-0d85-4314-94ae-f7732c7bc8d5
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=37606c6f-0d85-4314-94ae-f7732c7bc8d5
+    drug: nitrofurantoin
+    section: renal
+    label_title: 'FDA label: Nitrofurantoin (20261102)'
+    effective_time: '20261102'
+    quote: 'CONTRAINDICATIONS: Anuria, oliguria, or significant impairment of renal function (creatinine clearance
+      under 60 mL per minute or clinically significant elevated serum creatinine) are contraindications. Conditions
+      such as renal impairment (creatinine c…'
+    retrieved: '2026-11-27'
+- drug: spironolactone
+  ingredients:
+  - spironolactone
+  metric: eGFR
+  rules:
+  - below: 50
+    at_or_above: 30
+    action: 'Heart failure: consider starting at 25 mg every other day; monitor potassium.'
+    severity: warn
+  - below: 30
+    action: Hyperkalaemia risk high; generally avoid (not studied / not recommended).
+    severity: high
+  citations:
+  - kind: openfda
+    id: eb314e91-6dd5-4bdb-af35-5d147b20339c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb314e91-6dd5-4bdb-af35-5d147b20339c
+    drug: spironolactone
+    section: renal
+    label_title: 'FDA label: Spironolactone (20261120)'
+    effective_time: '20261120'
+    quote: …serum potassium ≤ 5.0 mEq/L and eGFR > 50 mL/min/1.73 m 2 , initiate treatment at 25 mg once daily.
+      In patients with an eGFR between 30 and 50 mL/min/1.73 m 2 , consider initiating therapy at 25 mg every other
+      day because of the risk of hyperkalemia [see Use in Specific Popu…
+    retrieved: '2026-11-27'
+- drug: NSAIDs (naproxen)
+  ingredients:
+  - naproxen
+  - ibuprofen
+  - diclofenac
+  - meloxicam
+  - celecoxib
+  - ketorolac
+  - indomethacin
+  metric: CrCl
+  rules:
+  - below: 30
+    action: Not recommended in advanced renal disease (CrCl < 30); if unavoidable monitor renal function.
+    severity: high
+  - below: 60
+    at_or_above: 30
+    action: Use lowest dose for shortest duration; monitor creatinine and potassium.
+    severity: warn
+  citations:
+  - kind: openfda
+    id: ee0a80d6-669d-4f1c-b7bb-1ca8f1982a4b
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ee0a80d6-669d-4f1c-b7bb-1ca8f1982a4b
+    drug: naproxen
+    section: renal
+    label_title: 'FDA label: Naproxen (20261112)'
+    effective_time: '20261112'
+    quote: …void use of naproxen in patients with advanced renal disease unless benefits are expected to outweigh
+      risk of worsening renal function. Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy
+      due to the risks of oligohydramnios/fetal renal dysfunction and premature closure of the fetal ductu…
+    retrieved: '2026-11-27'
+- drug: sitagliptin
+  ingredients:
+  - sitagliptin
+  metric: eGFR
+  rules:
+  - below: 45
+    at_or_above: 30
+    action: Reduce to 50 mg once daily.
+    severity: warn
+  - below: 30
+    action: Reduce to 25 mg once daily.
+    severity: warn
+  citations:
+  - kind: openfda
+    id: b2da9d77-154b-48f7-8793-3f4a24dfafc6
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b2da9d77-154b-48f7-8793-3f4a24dfafc6
+    drug: sitagliptin
+    section: renal
+    label_title: 'FDA label: Sitagliptin (20261102)'
+    effective_time: '20261102'
+    quote: …and sitagliptin exposure is increased in patients with renal impairment. Lower dosages are recommended
+      in patients with eGFR less than 45 mL/min/1.73 m 2 (moderate and severe renal impairment, as well as in ESRD
+      patients requiring dialysis). [see Dosage and Administration (2.2…
+    retrieved: '2026-11-27'
+- drug: empagliflozin
+  ingredients:
+  - empagliflozin
+  metric: eGFR
+  rules:
+  - below: 30
+    action: Not recommended for glycaemic control; continue only for cardio-renal indications per label.
+    severity: warn
+  citations:
+  - kind: openfda
+    id: faf3dd6a-9cd0-39c2-0d2e-232cb3f67565
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=faf3dd6a-9cd0-39c2-0d2e-232cb3f67565
+    drug: empagliflozin
+    section: dosage_and_administration
+    label_title: 'FDA label: Empagliflozin (20261110)'
+    effective_time: '20261110'
+    quote: …cally indicated [see Warnings and Precautions (5.2) ] . Use for glycemic control is not recommended
+      in patients with an eGFR less than 30 mL/min/1.73 m 2 [see Use in Specific Populations (8.6) ]. Assess volume
+      status. In patients with volume depletion, correct this condition b…
+    retrieved: '2026-11-27'
+- drug: dapagliflozin
+  ingredients:
+  - dapagliflozin
+  metric: eGFR
+  rules:
+  - below: 25
+    action: Do not initiate (eGFR < 25 mL/min/1.73 m2); patients already on therapy may continue for CKD/HF indications
+      per label.
+    severity: warn
+  citations:
+  - kind: openfda
+    id: 308f6ae6-fab2-4052-bb63-563ac524565b
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=308f6ae6-fab2-4052-bb63-563ac524565b
+    drug: dapagliflozin
+    section: dosage_and_administration
+    label_title: 'FDA label: Dapagliflozin (20261116)'
+    effective_time: '20261116'
+    quote: …age in patients with normal renal function. Initiation with dapagliflozin tablet is not recommended
+      in patients with an eGFR less than 25 mL/min/1.73 m 2 . 2.4 Temporary Interruption for Surgery Withhold dapagliflozin
+      tablet for at least 3 days, if possible, prior to major sur…
+    retrieved: '2026-11-27'
+- drug: colchicine
+  ingredients:
+  - colchicine
+  metric: CrCl
+  rules:
+  - below: 50
+    at_or_above: 30
+    action: 'Moderate impairment: monitor closely for colchicine toxicity; dose reduction may be necessary.'
+    severity: warn
+  - below: 30
+    action: 'Severe impairment: reduce dose (e.g. FMF start 0.3 mg/day; gout-flare course not repeated within 2
+      weeks).'
+    severity: high
+  citations:
+  - kind: openfda
+    id: 9e7c8f65-4722-4187-9014-8fa81eb5681e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9e7c8f65-4722-4187-9014-8fa81eb5681e
+    drug: colchicine
+    section: renal
+    label_title: 'FDA label: Colchicine (20261111)'
+    effective_time: '20261111'
+    quote: …going dialysis. FMF Although, pharmacokinetics of colchicine in patients with mild (Clcr 50 to 80 mL/min)
+      and moderate (Clcr 30 to 50 mL/min) renal impairment is not known, these patients should be monitored closely
+      for adverse effects of colchicine. In patients with sever…
+    retrieved: '2026-11-27'
+- drug: famotidine
+  ingredients:
+  - famotidine
+  metric: CrCl
+  rules:
+  - below: 60
+    action: Reduce dose/frequency (CNS adverse reactions reported in renal impairment).
+    severity: warn
+  citations:
+  - kind: openfda
+    id: 09ef39a4-c6b3-4395-8211-3f551dc44830
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=09ef39a4-c6b3-4395-8211-3f551dc44830
+    drug: famotidine
+    section: renal
+    label_title: 'FDA label: Famotidine (20261111)'
+    effective_time: '20261111'
+    quote: …is recommended in adult and pediatric patients greater than or equal to 40 kg with moderate or severe
+      renal impairment (creatinine clearance less than 60 mL/minute) [see Dosage and Administration ( 2.2 )]. In
+      general, use the lowest effective dose of Famotidine for an elderly patient and moni…
+    retrieved: '2026-11-27'
+- drug: tramadol
+  ingredients:
+  - tramadol
+  metric: CrCl
+  rules:
+  - below: 30
+    action: Increase dosing interval to every 12 h; maximum 200 mg/day (avoid extended-release).
+    severity: high
+  citations:
+  - kind: openfda
+    id: 9f0e33bd-65f8-446a-886f-e7e16a142ce5
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9f0e33bd-65f8-446a-886f-e7e16a142ce5
+    drug: tramadol
+    section: renal
+    label_title: 'FDA label: Tramadol Hydrochloride (20261116)'
+    effective_time: '20261116'
+    quote: … limit maximum daily dose to 200 mg ( 2.3 ). Dosage Modification in Patients with Renal Impairment In
+      all patients with creatinine clearance less than 30 mL/min, it is recommended that the dosing interval of
+      tramadol hydrochloride tablets be increased to 12 hours, with a maximum daily dose of…
+    retrieved: '2026-11-27'
+- drug: levetiracetam
+  ingredients:
+  - levetiracetam
+  metric: CrCl
+  rules:
+  - below: 80
+    action: Adjust dose by creatinine clearance (label table).
+    severity: warn
+  citations:
+  - kind: openfda
+    id: c6d5784d-abf9-45fe-ac5a-d5c53bd50f7e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c6d5784d-abf9-45fe-ac5a-d5c53bd50f7e
+    drug: levetiracetam
+    section: renal
+    label_title: 'FDA label: Levetiracetam (20261111)'
+    effective_time: '20261111'
+    quote: '…------------× 1.73 BSA subject (m 2 ) Table 2: Dosage Adjustment Regimen for Adult Patients with Renal
+      Impairment Group Creatinine Clearance (mL/min/1.73m 2 ) Dosage (mg) Frequency Normal > 80 500 to 1,500 Every
+      12 hours Mild 50 – 80 500 to 1,000 Every 12 hours Moderate 30 – 50 250 to 750 Every 12 hours Severe < 30 250
+      to 500 Every 1…'
+    retrieved: '2026-11-27'
+- drug: sulfamethoxazole-trimethoprim
+  ingredients:
+  - sulfamethoxazole
+  - trimethoprim
+  metric: CrCl
+  rules:
+  - below: 30
+    at_or_above: 15
+    action: Use half the usual dose.
+    severity: warn
+  - below: 15
+    action: Not recommended.
+    severity: high
+  citations:
+  - kind: openfda
+    id: 41529314-b203-47f4-88dd-5aa57c74985f
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41529314-b203-47f4-88dd-5aa57c74985f
+    drug: SULFAMETHOXAZOLE AND TRIMETHOPRIM
+    section: renal
+    label_title: 'FDA label: Sulfamethoxazole And Trimethoprim (20261110)'
+    effective_time: '20261110'
+    quote: '…Impaired Renal Function When renal function is impaired, a reduced dosage should be employed using
+      the following table: Creatinine Clearance (mL/min) Recommended Dosage Regimen Above 30 Usual standard regimen
+      15–30 ½ the usual regimen Below 15 Use not recommended Acute Exacerbations of Chronic Bronchitis in Adults
+      The usual…'
+    retrieved: '2026-11-27'

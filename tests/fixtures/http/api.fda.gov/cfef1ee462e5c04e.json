@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"https://api.fda.gov/drug/label.json","params":{"count":"openfda.generic_name.exact","limit":"25","search":"openfda.generic_name:\"notarealdrugname\""}},"status":404,"headers":{"content-type":"application/json; charset=utf-8"},"recorded_at":"2026-11-28T03:11:02Z","body":{"error":{"code":"NOT_FOUND","message":"No matches found!"}}}

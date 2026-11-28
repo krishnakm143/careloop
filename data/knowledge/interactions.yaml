@@ -1,0 +1,2063 @@
+version: 1
+generated: '2026-11-27'
+generator: scripts/build_knowledge.py
+disclaimer: Curated decision-support subset for CareLoop demos; not a complete drug-interaction compendium. Verify
+  against current labeling and clinical judgement.
+pairs:
+- id: warfarin-nsaid
+  severity: high
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: NSAIDs
+    ingredients:
+    - ibuprofen
+    - naproxen
+    - diclofenac
+    - celecoxib
+    - meloxicam
+    - indomethacin
+    - ketorolac
+    - etodolac
+    - nabumetone
+    - piroxicam
+    - ketoprofen
+    - sulindac
+    - diflunisal
+    - oxaprozin
+    - flurbiprofen
+    - fenoprofen
+    - mefenamic acid
+    atc:
+    - M01A
+  mechanism: 'Additive bleeding risk: NSAIDs inhibit platelet function and injure GI mucosa; some displace warfarin
+    from albumin.'
+  management: Avoid combination; prefer acetaminophen for analgesia. If unavoidable, shortest course, add PPI gastroprotection,
+    monitor INR and for bleeding.
+  citations:
+  - kind: openfda
+    id: 61ab23a7-bc67-4777-854a-bf43c788a69a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61ab23a7-bc67-4777-854a-bf43c788a69a
+    drug: warfarin
+    section: drug_interactions
+    label_title: 'FDA label: Warfarin Sodium (20261109)'
+    effective_time: '20261109'
+    quote: …tran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel,
+      dipyridamole, prasugrel, ticlopidine Nonsteroidal Anti-Inflammatory Agents celecoxib, diclofenac, diflunisal,
+      fenoprofen, ibuprofen, indomethacin, ketoprofen, ketorolac, mefenamic acid, naproxen, oxaprozin,…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: a0861feb-87ff-473c-aa84-88343b1a592c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0861feb-87ff-473c-aa84-88343b1a592c
+    drug: ibuprofen
+    section: drug_interactions
+    label_title: 'FDA label: Ibuprofen (20261117)'
+    effective_time: '20261117'
+    quote: …that they could enhance the toxicity of methotrexate. Caution should be used when NSAIDs are administered
+      concomitantly with methotrexate. Warfarin-type anticoagulants Several short-term controlled studies failed
+      to show that ibuprofen tablets significantly affected prothrombin times or…
+    retrieved: '2026-11-27'
+- id: warfarin-antiplatelet
+  severity: high
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: antiplatelet agents
+    ingredients:
+    - aspirin
+    - clopidogrel
+    - prasugrel
+    - ticagrelor
+    - dipyridamole
+    - cilostazol
+    atc:
+    - B01AC
+  mechanism: Pharmacodynamic additive bleeding risk (anticoagulant + platelet inhibition).
+  management: Confirm a compelling indication (e.g. recent ACS/stent) and planned duration; minimise duration of
+    combined therapy; PPI; monitor INR and bleeding.
+  citations:
+  - kind: openfda
+    id: 61ab23a7-bc67-4777-854a-bf43c788a69a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61ab23a7-bc67-4777-854a-bf43c788a69a
+    drug: warfarin
+    section: drug_interactions
+    label_title: 'FDA label: Warfarin Sodium (20261109)'
+    effective_time: '20261109'
+    quote: …of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin,
+      heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine
+      Nonsteroidal Anti-Inflammatory Agents celecoxib, diclofenac, diflunisal, fen…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 602d4863-a62e-24d8-e063-6394a90a359e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=602d4863-a62e-24d8-e063-6394a90a359e
+    drug: clopidogrel
+    section: drug_interactions
+    label_title: 'FDA label: Clopidogrel Bisulfate (20261113)'
+    effective_time: '20261113'
+    quote: '…: Decreased exposure to clopidogrel. Consider use of parenteral antiplatelet agent.( 7.3 ) • Nonsteroidal
+      anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepinephrine reuptake inhibitors
+      (SSRIs, SNRIs): Increases risk of bleeding. ( 7.4 , 7.5 , 7.6 ) Other…'
+    retrieved: '2026-11-27'
+- id: warfarin-amiodarone
+  severity: high
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: amiodarone
+    ingredients:
+    - amiodarone
+    - dronedarone
+    atc:
+    - C01BD01
+    - C01BD07
+  mechanism: Amiodarone inhibits CYP2C9/CYP3A4/CYP1A2, reducing warfarin clearance; INR rises over weeks and persists
+    for months.
+  management: Empirically reduce warfarin dose (commonly 25-50%) when starting amiodarone; check INR weekly for
+    at least 6-8 weeks.
+  citations:
+  - kind: openfda
+    id: 61ab23a7-bc67-4777-854a-bf43c788a69a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61ab23a7-bc67-4777-854a-bf43c788a69a
+    drug: warfarin
+    section: drug_interactions
+    label_title: 'FDA label: Warfarin Sodium (20261109)'
+    effective_time: '20261109'
+    quote: '…is a CYP2C9, 1A2, and/or 3A4 inhibitor or inducer. Table 2: Examples of CYP450 Interactions with Warfarin
+      Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin,
+      fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, ti…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 5520f11d-968d-4f4f-bf57-d14369c0d746
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5520f11d-968d-4f4f-bf57-d14369c0d746
+    drug: amiodarone
+    section: drug_interactions
+    label_title: 'FDA label: Amiodarone Hydrochloride (20261110)'
+    effective_time: '20261110'
+    quote: …lovastatin to 40 mg. Limit the coadministered dose of simvastatin to 20 mg. Lower starting dose of other
+      CYP3A4 substrates may be required. Warfarin Potentiates anticoagulant response and can result in serious or
+      fatal bleeding. Coadministration increases prothrombin time by 100% after 3…
+    retrieved: '2026-11-27'
+- id: warfarin-smx-tmp
+  severity: high
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: trimethoprim (incl. sulfamethoxazole-trimethoprim)
+    ingredients:
+    - trimethoprim
+    - sulfamethoxazole
+    atc:
+    - J01EA01
+    - J01EE01
+  mechanism: Sulfamethoxazole inhibits CYP2C9 and displaces warfarin, markedly increasing INR.
+  management: Prefer an alternative antibiotic; if required, reduce warfarin dose and check INR within 3-5 days.
+  citations:
+  - kind: openfda
+    id: 41529314-b203-47f4-88dd-5aa57c74985f
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41529314-b203-47f4-88dd-5aa57c74985f
+    drug: SULFAMETHOXAZOLE AND TRIMETHOPRIM
+    section: drug_interactions
+    label_title: 'FDA label: Sulfamethoxazole And Trimethoprim (20261110)'
+    effective_time: '20261110'
+    quote: …s concurrently receiving certain diuretics, primarily thiazides, an increased incidence of thrombocytopenia
+      with purpura has been reported. Warfarin Monitor prothrombin time and INR It has been reported that sulfamethoxazole
+      and trimethoprim may prolong the prothrombin time in patients w…
+    retrieved: '2026-11-27'
+- id: warfarin-azole-metronidazole
+  severity: high
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: azole antifungals / metronidazole
+    ingredients:
+    - fluconazole
+    - metronidazole
+    - voriconazole
+    - miconazole
+    atc:
+    - J02AC01
+    - J01XD01
+    - P01AB01
+    - J02AC03
+  mechanism: Fluconazole/miconazole/voriconazole (CYP2C9) and metronidazole inhibit S-warfarin metabolism, increasing
+    INR.
+  management: Avoid or reduce warfarin dose and monitor INR closely during and after the course.
+  citations:
+  - kind: openfda
+    id: 61ab23a7-bc67-4777-854a-bf43c788a69a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61ab23a7-bc67-4777-854a-bf43c788a69a
+    drug: warfarin
+    section: drug_interactions
+    label_title: 'FDA label: Warfarin Sodium (20261109)'
+    effective_time: '20261109'
+    quote: '…ble 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone,
+      capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole,
+      oxandrolone, sulfinpyrazone, tigecycline, voriconazole, zafirlukast aprepitant, bosen…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 126406ae-1fdc-df20-e063-6294a90a2718
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=126406ae-1fdc-df20-e063-6294a90a2718
+    drug: fluconazole
+    section: drug_interactions
+    label_title: 'FDA label: Fluconazole (20261112)'
+    effective_time: '20261112'
+    quote: '…zole increased 32% ± 17% (range: 16 to 72%). Fluconazole half-life decreased from 33.4 ± 4.4 hours
+      to 26.8 ± 3.9 hours. (See PRECAUTIONS .) Warfarin: There was a significant increase in prothrombin time response
+      (area under the prothrombin time-time curve) following a single dose of warf…'
+    retrieved: '2026-11-27'
+- id: warfarin-ssri
+  severity: warn
+  a:
+    label: warfarin
+    ingredients:
+    - warfarin
+    atc:
+    - B01AA03
+  b:
+    label: SSRIs / SNRIs
+    ingredients:
+    - fluoxetine
+    - sertraline
+    - paroxetine
+    - citalopram
+    - escitalopram
+    - fluvoxamine
+    - venlafaxine
+    - duloxetine
+    - desvenlafaxine
+    - vilazodone
+    - vortioxetine
+    atc:
+    - N06AB
+    - N06AX16
+    - N06AX21
+    - N06AX23
+  mechanism: Serotonergic antidepressants deplete platelet serotonin and impair aggregation; fluoxetine/fluvoxamine
+    also inhibit CYP2C9.
+  management: Monitor for bleeding and INR on initiation/dose changes; consider gastroprotection.
+  citations:
+  - kind: openfda
+    id: 61ab23a7-bc67-4777-854a-bf43c788a69a
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61ab23a7-bc67-4777-854a-bf43c788a69a
+    drug: warfarin
+    section: drug_interactions
+    label_title: 'FDA label: Warfarin Sodium (20261109)'
+    effective_time: '20261109'
+    quote: …cilostazol, cimetidine, ciprofloxacin, clarithromycin, conivaptan, cyclosporine, darunavir/ritonavir,
+      diltiazem, erythromycin, fluconazole, fluoxetine, fluvoxamine, fosamprenavir, imatinib, indinavir, isoniazid,
+      itraconazole, ketoconazole, lopinavir/ritonavir, nefazodone, nelfinavir, nilot…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    drug: fluoxetine
+    section: drug_interactions
+    label_title: 'FDA label: Fluoxetine Hydrochloride (20261106)'
+    effective_time: '20261106'
+    quote: '…anticonvulsant toxicity ( 7.7 ) Serotonergic Drugs: ( 2.9 , 2.10 , 4.1 , 5.2 ) Drugs that Interfere
+      with Hemostasis (e.g. NSAIDs, Aspirin, Warfarin): May potentiate the risk of bleeding ( 7.4 ) Drugs Tightly
+      Bound to Plasma Proteins: May cause a shift in plasma concentrations ( 7.6 , 7.…'
+    retrieved: '2026-11-27'
+- id: doac-nsaid
+  severity: high
+  a:
+    label: direct oral anticoagulants
+    ingredients:
+    - apixaban
+    - rivaroxaban
+    - edoxaban
+    - dabigatran
+    atc:
+    - B01AF
+    - B01AE07
+  b:
+    label: NSAIDs
+    ingredients:
+    - ibuprofen
+    - naproxen
+    - diclofenac
+    - celecoxib
+    - meloxicam
+    - indomethacin
+    - ketorolac
+    - etodolac
+    - nabumetone
+    - piroxicam
+    - ketoprofen
+    - sulindac
+    - diflunisal
+    - oxaprozin
+    - flurbiprofen
+    - fenoprofen
+    - mefenamic acid
+    atc:
+    - M01A
+  mechanism: Additive bleeding risk (anticoagulation + platelet inhibition + GI mucosal injury).
+  management: Avoid chronic NSAID use; prefer acetaminophen; if needed use the lowest dose for the shortest time
+    with PPI.
+  citations:
+  - kind: openfda
+    id: 41a133ef-e461-48ad-8221-b735bdd0ec25
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41a133ef-e461-48ad-8221-b735bdd0ec25
+    drug: apixaban
+    section: boxed_warning
+    label_title: 'FDA label: Apixaban (20260924)'
+    effective_time: '20260924'
+    quote: '…: use of indwelling epidural catheters concomitant use of other drugs that affect hemostasis, such
+      as nonsteroidal anti-inflammatory drugs (NSAIDs), platelet inhibitors, other anticoagulants a history of traumatic
+      or repeated epidural or spinal punctures a history of spinal deformity o…'
+    retrieved: '2026-11-27'
+- id: doac-antiplatelet
+  severity: high
+  a:
+    label: direct oral anticoagulants
+    ingredients:
+    - apixaban
+    - rivaroxaban
+    - edoxaban
+    - dabigatran
+    atc:
+    - B01AF
+    - B01AE07
+  b:
+    label: antiplatelet agents
+    ingredients:
+    - aspirin
+    - clopidogrel
+    - prasugrel
+    - ticagrelor
+    - dipyridamole
+    - cilostazol
+    atc:
+    - B01AC
+  mechanism: Additive bleeding risk when an anticoagulant is combined with aspirin or P2Y12 inhibitors.
+  management: Reassess the indication for dual therapy; limit duration (e.g. after PCI), add PPI, monitor for bleeding.
+  citations:
+  - kind: openfda
+    id: 41a133ef-e461-48ad-8221-b735bdd0ec25
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41a133ef-e461-48ad-8221-b735bdd0ec25
+    drug: apixaban
+    section: boxed_warning
+    label_title: 'FDA label: Apixaban (20260924)'
+    effective_time: '20260924'
+    quote: …indwelling epidural catheters concomitant use of other drugs that affect hemostasis, such as nonsteroidal
+      anti-inflammatory drugs (NSAIDs), platelet inhibitors, other anticoagulants a history of traumatic or repeated
+      epidural or spinal punctures a history of spinal deformity or spinal surgery optim…
+    retrieved: '2026-11-27'
+- id: doac-strong-3a4
+  severity: high
+  a:
+    label: direct oral anticoagulants
+    ingredients:
+    - apixaban
+    - rivaroxaban
+    - edoxaban
+    - dabigatran
+    atc:
+    - B01AF
+    - B01AE07
+  b:
+    label: strong CYP3A4 / P-gp inhibitors
+    ingredients:
+    - clarithromycin
+    - ketoconazole
+    - itraconazole
+    - ritonavir
+    - cyclosporine
+    - posaconazole
+    - voriconazole
+    - cobicistat
+    atc: []
+  mechanism: Combined strong CYP3A4 and P-gp inhibition increases apixaban/rivaroxaban exposure.
+  management: Avoid for rivaroxaban; reduce apixaban dose or avoid per label; monitor for bleeding.
+  citations:
+  - kind: openfda
+    id: 41a133ef-e461-48ad-8221-b735bdd0ec25
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41a133ef-e461-48ad-8221-b735bdd0ec25
+    drug: apixaban
+    section: drug_interactions
+    label_title: 'FDA label: Apixaban (20260924)'
+    effective_time: '20260924'
+    quote: …nducers of CYP3A4 and P-gp decrease exposure to apixaban and increase the risk of stroke and other thromboembolic
+      events. Combined P-gp and strong CYP3A4 inhibitors increase blood levels of apixaban. Reduce ELIQUIS dose
+      or avoid coadministration. (2.5 , 7.1 , 12.3) Simultaneous use of combined P-gp and…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 1d598696-c6f3-4b7c-ad73-949d2089df35
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d598696-c6f3-4b7c-ad73-949d2089df35
+    drug: ketoconazole
+    section: precautions
+    label_title: 'FDA label: Ketoconazole (20260810)'
+    effective_time: '20260810'
+    quote: '…ction study with ketoconazole showed that C max of telithromycin was increased by 51% and AUC by 95%.
+      Anticoagulants and Antiplatelet Drugs rivaroxaban cilostazol, coumarins, dabigatran Cilostazol: Concomitant
+      administration of single doses of cilostazol 100 mg and ketoconazole 400 mg appro…'
+    retrieved: '2026-11-27'
+- id: acei-k-sparing
+  severity: high
+  a:
+    label: ACE inhibitors
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    atc:
+    - C09A
+    - C09B
+  b:
+    label: potassium-sparing diuretics / MRAs
+    ingredients:
+    - spironolactone
+    - eplerenone
+    - amiloride
+    - triamterene
+    - finerenone
+    atc:
+    - C03DA
+    - C03DB
+  mechanism: 'Both reduce renal potassium excretion (aldosterone suppression + blockade): risk of severe hyperkalaemia,
+    especially with CKD or diabetes.'
+  management: Check potassium and creatinine within 1 week of starting/titrating and periodically; avoid if K+ >
+    5.0 mmol/L or eGFR < 30.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: drug_interactions
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: …AND ADMINISTRATION ( 2.2 ) and WARNINGS AND PRECAUTIONS ( 5.4 )] . Lisinopril attenuates potassium loss
+      caused by thiazide-type diuretics. Potassium-sparing diuretics (spironolactone, amiloride, triamterene, and
+      others) can increase the risk of hyperkalemia. Therefore, if concomitant use of such agents is…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: eb314e91-6dd5-4bdb-af35-5d147b20339c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb314e91-6dd5-4bdb-af35-5d147b20339c
+    drug: spironolactone
+    section: drug_interactions
+    label_title: 'FDA label: Spironolactone (20261120)'
+    effective_time: '20261120'
+    quote: '…atients who start spironolactone [see Warnings and Precautions (5.1) and Clinical Pharmacology (12.3)
+      ] . Check serum potassium levels when ACE inhibitor or ARB therapy is altered in patients receiving spironolactone.
+      Examples of drugs that can increase potassium include: ACE inhibitors angio…'
+    retrieved: '2026-11-27'
+- id: arb-k-sparing
+  severity: high
+  a:
+    label: angiotensin receptor blockers
+    ingredients:
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    - eprosartan
+    atc:
+    - C09C
+    - C09D
+  b:
+    label: potassium-sparing diuretics / MRAs
+    ingredients:
+    - spironolactone
+    - eplerenone
+    - amiloride
+    - triamterene
+    - finerenone
+    atc:
+    - C03DA
+    - C03DB
+  mechanism: 'ARB-mediated aldosterone suppression plus potassium-sparing diuresis: hyperkalaemia.'
+  management: Monitor potassium and renal function closely; avoid in advanced CKD.
+  citations:
+  - kind: openfda
+    id: 7d15c40a-4b01-4b80-ac75-784017545066
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7d15c40a-4b01-4b80-ac75-784017545066
+    drug: valsartan
+    section: drug_interactions
+    label_title: 'FDA label: Valsartan (20261115)'
+    effective_time: '20261115'
+    quote: 7 DRUG INTERACTIONS Potassium-sparing diuretics, potassium supplements or salt substitutes may lead to
+      increases in serum potassium, and in heart failure patients, increases in serum crea…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: eb314e91-6dd5-4bdb-af35-5d147b20339c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb314e91-6dd5-4bdb-af35-5d147b20339c
+    drug: spironolactone
+    section: drug_interactions
+    label_title: 'FDA label: Spironolactone (20261120)'
+    effective_time: '20261120'
+    quote: '…bitor or ARB therapy is altered in patients receiving spironolactone. Examples of drugs that can increase
+      potassium include: ACE inhibitors angiotensin receptor blockers non-steroidal anti-inflammatory drugs (NSAIDs)
+      heparin and low molecular weight heparin trimethoprim 7.2 Lithium Like other diuretics, spir…'
+    retrieved: '2026-11-27'
+- id: raas-k-supplement
+  severity: high
+  a:
+    label: ACE inhibitors / ARBs
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    atc:
+    - C09A
+    - C09B
+    - C09C
+    - C09D
+  b:
+    label: potassium supplements
+    ingredients:
+    - potassium chloride
+    - potassium citrate
+    - potassium bicarbonate
+    atc:
+    - A12BA
+  mechanism: 'Reduced potassium excretion with RAAS blockade plus exogenous potassium: hyperkalaemia.'
+  management: Avoid routine potassium supplements/salt substitutes with ACEi/ARB unless hypokalaemic; monitor serum
+    potassium.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: warnings_and_cautions
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: …for the development of hyperkalemia include renal insufficiency, diabetes mellitus, and the concomitant
+      use of potassium-sparing diuretics, potassium supplements and/or potassium-containing salt substitutes [see
+      DRUG INTERACTIONS ( 7.1 )] . 5.6 Hepatic Failure ACE inhibitors have been associated with…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 730fcad2-e080-42b7-b52d-3dabab6209de
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=730fcad2-e080-42b7-b52d-3dabab6209de
+    drug: potassium chloride
+    section: drug_interactions
+    label_title: 'FDA label: Potassium Chloride (20261106)'
+    effective_time: '20261106'
+    quote: Drug Interactions Potassium-sparing diuretics, angiotensin-converting enzyme inhibitors (see WARNINGS
+      ).
+    retrieved: '2026-11-27'
+- id: acei-arb-dual-raas
+  severity: high
+  a:
+    label: ACE inhibitors
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    atc:
+    - C09A
+    - C09B
+  b:
+    label: angiotensin receptor blockers
+    ingredients:
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    - eprosartan
+    atc:
+    - C09C
+    - C09D
+  mechanism: 'Dual RAAS blockade: more hyperkalaemia, hypotension and acute kidney injury without outcome benefit
+    in most patients.'
+  management: Avoid combining an ACE inhibitor with an ARB; choose one agent.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: drug_interactions
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: …s, including lisinopril, may be attenuated by NSAIDs. 7.4 Dual Blockade of the Renin-Angiotensin System
+      (RAS) Dual blockade of the RAS with angiotensin receptor blockers, ACE inhibitors, or aliskiren is associated
+      with increased risks of hypotension, hyperkalemia, and changes in renal function (including acu…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 6286ea54-2350-49fc-8f37-4b979bd7f986
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6286ea54-2350-49fc-8f37-4b979bd7f986
+    drug: losartan
+    section: drug_interactions
+    label_title: 'FDA label: Losartan Potassium (20261112)'
+    effective_time: '20261112'
+    quote: …tive COX-2 inhibitors. 7.4 Dual Blockade of the Renin-Angiotensin System (RAS) Dual blockade of the
+      RAS with angiotensin receptor blockers, ACE inhibitors, or aliskiren is associated with increased risks of
+      hypotension, syncope, hyperkalemia, and changes in renal function (including acute rena…
+    retrieved: '2026-11-27'
+- id: acei-arni
+  severity: critical
+  a:
+    label: ACE inhibitors
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    atc:
+    - C09A
+    - C09B
+  b:
+    label: sacubitril/valsartan (ARNI)
+    ingredients:
+    - sacubitril
+    atc:
+    - C09DX04
+  mechanism: Neprilysin inhibition (sacubitril) with an ACE inhibitor greatly increases bradykinin and the risk
+    of angioedema.
+  management: Contraindicated. Stop the ACE inhibitor at least 36 hours before starting sacubitril/valsartan.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: contraindications
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: …kiren with lisinopril in patients with diabetes ( 4 , 7.4 ) Lisinopril is contraindicated in combination
+      with a neprilysin inhibitor (e.g., sacubitril). Do not administer Lisinopril tablet USP within 36 hours of
+      switching to or from sacubitril/valsartan, a neprilysin inhibitor [see WARNING…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 44db8114-622e-41f6-96a1-447d47b0267c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=44db8114-622e-41f6-96a1-447d47b0267c
+    drug: SACUBITRIL AND VALSARTAN
+    section: contraindications
+    label_title: 'FDA label: Sacubitril And Valsartan (20261030)'
+    effective_time: '20261030'
+    quote: '…tan is contraindicated: • in patients with hypersensitivity to any component • in patients with a history
+      of angioedema related to previous ACE inhibitor or ARB therapy [see Warnings and Precautions ( 5.2 )] • with
+      concomitant use of ACE inhibitors. Do not administer within 36 hours of switch…'
+    retrieved: '2026-11-27'
+- id: arni-arb
+  severity: high
+  a:
+    label: sacubitril/valsartan (ARNI)
+    ingredients:
+    - sacubitril
+    atc:
+    - C09DX04
+  b:
+    label: angiotensin receptor blockers
+    ingredients:
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    - eprosartan
+    atc:
+    - C09C
+    - C09D
+  mechanism: Sacubitril/valsartan already contains an ARB (valsartan); adding another ARB duplicates angiotensin
+    II blockade.
+  management: Do not co-prescribe an ARB with sacubitril/valsartan.
+  citations:
+  - kind: openfda
+    id: 44db8114-622e-41f6-96a1-447d47b0267c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=44db8114-622e-41f6-96a1-447d47b0267c
+    drug: SACUBITRIL AND VALSARTAN
+    section: drug_interactions
+    label_title: 'FDA label: Sacubitril And Valsartan (20261030)'
+    effective_time: '20261030'
+    quote: …f angioedema [see Contraindications (4) ]. Avoid use of sacubitril and valsartan with an ARB, because
+      sacubitril and valsartan contains the angiotensin II receptor blocker valsartan. The concomitant use of sacubitril
+      and valsartan with aliskiren is contraindicated in patients with diabetes [see Contraindicatio…
+    retrieved: '2026-11-27'
+- id: raas-aliskiren
+  severity: high
+  a:
+    label: ACE inhibitors / ARBs
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    atc:
+    - C09A
+    - C09B
+    - C09C
+    - C09D
+  b:
+    label: aliskiren
+    ingredients:
+    - aliskiren
+    atc:
+    - C09XA02
+  mechanism: 'Dual RAAS blockade with a direct renin inhibitor: hyperkalaemia, hypotension, renal impairment.'
+  management: Contraindicated with ACEi/ARB in patients with diabetes; avoid if eGFR < 60.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: contraindications
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: 4 CONTRAINDICATIONS Angioedema or a history of hereditary or idiopathic angioedema ( 4 ) Hypersensitivity
+      ( 4 ) Co-administration of aliskiren with lisinopril in patients with diabetes ( 4 , 7.4 ) Lisinopril is contraindicated
+      in combination with a neprilysin inhibitor (e.g., sacub…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 3dd61fa5-1620-4ebf-bbdb-ede29b92fce2
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3dd61fa5-1620-4ebf-bbdb-ede29b92fce2
+    drug: aliskiren
+    section: contraindications
+    label_title: 'FDA label: Aliskiren Hemifumarate (20240307)'
+    effective_time: '20240307'
+    quote: …ty of transporters and metabolic enzymes [see Use in Specific Populations ( 8.4 )]. Do not use with
+      angiotensin receptor blockers (ARBs) or angiotensin- converting enzyme inhibitors (ACEIs) in patients with
+      diabetes. ( 4 ) Hypersensitivity to any of the components. ( 4 ) Tekturna is contraindicated in pediatr…
+    retrieved: '2026-11-27'
+- id: raas-nsaid
+  severity: high
+  a:
+    label: ACE inhibitors / ARBs
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    atc:
+    - C09A
+    - C09B
+    - C09C
+    - C09D
+  b:
+    label: NSAIDs
+    ingredients:
+    - ibuprofen
+    - naproxen
+    - diclofenac
+    - celecoxib
+    - meloxicam
+    - indomethacin
+    - ketorolac
+    - etodolac
+    - nabumetone
+    - piroxicam
+    - ketoprofen
+    - sulindac
+    - diflunisal
+    - oxaprozin
+    - flurbiprofen
+    - fenoprofen
+    - mefenamic acid
+    atc:
+    - M01A
+  mechanism: 'NSAIDs block prostaglandin-mediated afferent vasodilation while ACEi/ARB block efferent constriction:
+    reduced GFR, AKI and hyperkalaemia; risk is highest with a diuretic too (''triple whammy'').'
+  management: Avoid NSAIDs in patients on ACEi/ARB (especially with a diuretic, CKD or age >= 65); if used, check
+    creatinine and potassium.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: drug_interactions
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: '7 DRUG INTERACTIONS Diuretics: Excessive drop in blood pressure ( 7.1 ) NSAIDS: Increased risk of renal
+      impairment and loss of antihypertensive efficacy ( 7.3 ) Dual inhibition of the renin-angiotensin system:
+      Increase…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: a0861feb-87ff-473c-aa84-88343b1a592c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0861feb-87ff-473c-aa84-88343b1a592c
+    drug: ibuprofen
+    section: drug_interactions
+    label_title: 'FDA label: Ibuprofen (20261117)'
+    effective_time: '20261117'
+    quote: Drug Interactions ACE-inhibitors Reports suggest that NSAIDs may diminish the antihypertensive effect
+      of ACE-inhibitors. This interaction should be given consideration in p…
+    retrieved: '2026-11-27'
+  - kind: pubmed
+    id: '23299844'
+    url: https://pubmed.ncbi.nlm.nih.gov/23299844/
+    title: 'Concurrent use of diuretics, angiotensin converting enzyme inhibitors, and angiotensin receptor blockers
+      with non-steroidal anti-inflammatory drugs and risk of acute kidney injury: nested case-control study.'
+    journal: BMJ
+    year: 2013
+    retrieved: '2026-11-27'
+- id: ssri-maoi
+  severity: critical
+  a:
+    label: SSRIs / SNRIs
+    ingredients:
+    - fluoxetine
+    - sertraline
+    - paroxetine
+    - citalopram
+    - escitalopram
+    - fluvoxamine
+    - venlafaxine
+    - duloxetine
+    - desvenlafaxine
+    - vilazodone
+    - vortioxetine
+    atc:
+    - N06AB
+    - N06AX16
+    - N06AX21
+    - N06AX23
+  b:
+    label: MAO inhibitors
+    ingredients:
+    - phenelzine
+    - tranylcypromine
+    - isocarboxazid
+    - selegiline
+    - rasagiline
+    - safinamide
+    atc:
+    - N06AF
+    - N06AG
+    - N04BD
+  mechanism: 'Excess synaptic serotonin: risk of serotonin syndrome (hyperthermia, rigidity, autonomic instability,
+    death).'
+  management: Contraindicated. Observe washout periods (typically 14 days after an MAOI; 5 weeks after fluoxetine).
+  citations:
+  - kind: openfda
+    id: 77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    drug: fluoxetine
+    section: contraindications
+    label_title: 'FDA label: Fluoxetine Hydrochloride (20261106)'
+    effective_time: '20261106'
+    quote: '…psules and olanzapine in combination, also refer to the Contraindications section of the package insert
+      for Symbyax. Serotonin Syndrome and MAOIs: Do not use MAOIs intended to treat psychiatric disorders with fluoxetine
+      or within 5 weeks of stopping treatment with fluoxetine. Do not u…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 40483372-448f-4284-976c-8462ef256661
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=40483372-448f-4284-976c-8462ef256661
+    drug: phenelzine
+    section: contraindications
+    label_title: 'FDA label: Phenelzine Sulfate (20261111)'
+    effective_time: '20261111'
+    quote: …ts of serious reactions (including hyperthermia, rigidity, myoclonic movements and death) when serotoninergic
+      drugs (e.g., dexfenfluramine, fluoxetine, fluvoxamine, paroxetine, sertraline, citalopram, venlafaxine) have
+      been combined with an MAO inhibitor. Therefore, the concomitant use of…
+    retrieved: '2026-11-27'
+- id: ssri-linezolid
+  severity: high
+  a:
+    label: SSRIs / SNRIs
+    ingredients:
+    - fluoxetine
+    - sertraline
+    - paroxetine
+    - citalopram
+    - escitalopram
+    - fluvoxamine
+    - venlafaxine
+    - duloxetine
+    - desvenlafaxine
+    - vilazodone
+    - vortioxetine
+    atc:
+    - N06AB
+    - N06AX16
+    - N06AX21
+    - N06AX23
+  b:
+    label: linezolid / methylene blue
+    ingredients:
+    - linezolid
+    - methylene blue
+    atc:
+    - J01XX08
+    - V03AB17
+  mechanism: 'Linezolid and methylene blue are reversible MAO inhibitors: serotonin syndrome.'
+  management: Avoid; if urgent treatment is required, stop the serotonergic drug and monitor for serotonin toxicity.
+  citations:
+  - kind: openfda
+    id: 77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    drug: fluoxetine
+    section: contraindications
+    label_title: 'FDA label: Fluoxetine Hydrochloride (20261106)'
+    effective_time: '20261106'
+    quote: '…ys of stopping an MAOI intended to treat psychiatric disorders. In addition, do not start fluoxetine
+      in a patient who is being treated with linezolid or intravenous methylene blue ( 4.1 ) Pimozide: Do not use.
+      Risk of QT prolongation and drug interaction ( 4.2 , 5.11 , 7.7 , 7.8 ) Thiorid…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 6e70e63b-bfd5-478d-a8ee-8ba22c9efabd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6e70e63b-bfd5-478d-a8ee-8ba22c9efabd
+    drug: linezolid
+    section: drug_interactions
+    label_title: 'FDA label: Linezolid (20261103)'
+    effective_time: '20261103'
+    quote: 7 DRUG INTERACTIONS Monoamine oxidase inhibitors and potential for interaction with adrenergic and serotonergic
+      agents. ( 4.2 , 5.3 , 5.6 , 7 , 12.3 ) 7.1 Monoamine Oxidase Inhibitors Linezolid is a reversible, nonselective
+      inhibitor of monoamine oxid…
+    retrieved: '2026-11-27'
+- id: tramadol-ssri
+  severity: high
+  a:
+    label: tramadol
+    ingredients:
+    - tramadol
+    atc:
+    - N02AX02
+  b:
+    label: SSRIs / SNRIs
+    ingredients:
+    - fluoxetine
+    - sertraline
+    - paroxetine
+    - citalopram
+    - escitalopram
+    - fluvoxamine
+    - venlafaxine
+    - duloxetine
+    - desvenlafaxine
+    - vilazodone
+    - vortioxetine
+    atc:
+    - N06AB
+    - N06AX16
+    - N06AX21
+    - N06AX23
+  mechanism: Additive serotonergic effects (serotonin syndrome) and lowered seizure threshold; CYP2D6 inhibitors
+    (fluoxetine, paroxetine) also reduce tramadol's active metabolite.
+  management: Avoid if possible; otherwise use the lowest dose and monitor for serotonin syndrome and seizures.
+  citations:
+  - kind: openfda
+    id: 9f0e33bd-65f8-446a-886f-e7e16a142ce5
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9f0e33bd-65f8-446a-886f-e7e16a142ce5
+    drug: tramadol
+    section: drug_interactions
+    label_title: 'FDA label: Tramadol Hydrochloride (20261116)'
+    effective_time: '20261116'
+    quote: '…scontinue tramadol hydrochloride tablets immediately if serotonin syndrome is suspected. Examples:
+      Selective serotonin reuptake inhibitors (SSRIs), serotonin and norepinephrine reuptake inhibitors (SNRIs),
+      tricyclic antidepressants (TCAs), triptans, 5-HT3 receptor antagonists, drugs t…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=77d5c10a-0cfc-4b89-942c-0fb5c67ae409
+    drug: fluoxetine
+    section: warnings_and_cautions
+    label_title: 'FDA label: Fluoxetine Hydrochloride (20261106)'
+    effective_time: '20261106'
+    quote: …. The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic
+      antidepressants, fentanyl, lithium, tramadol, tryptophan, meperidine, methadone, buspirone, amphetamines,
+      and St. John’s Wort) and with drugs that impair metabolism of serotonin, i.e.,…
+    retrieved: '2026-11-27'
+- id: clopidogrel-omeprazole
+  severity: warn
+  a:
+    label: clopidogrel
+    ingredients:
+    - clopidogrel
+    atc:
+    - B01AC04
+  b:
+    label: omeprazole / esomeprazole
+    ingredients:
+    - omeprazole
+    - esomeprazole
+    atc:
+    - A02BC01
+    - A02BC05
+  mechanism: Omeprazole/esomeprazole inhibit CYP2C19, reducing activation of clopidogrel to its active metabolite.
+  management: Avoid omeprazole and esomeprazole; if a PPI is needed use pantoprazole (or an H2 blocker).
+  citations:
+  - kind: openfda
+    id: 602d4863-a62e-24d8-e063-6394a90a359e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=602d4863-a62e-24d8-e063-6394a90a359e
+    drug: clopidogrel
+    section: drug_interactions
+    label_title: 'FDA label: Clopidogrel Bisulfate (20261113)'
+    effective_time: '20261113'
+    quote: …plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition
+      [see Warnings and Precautions (5.1)]. Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel tablets
+      with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: e235ef89-3592-4ca1-8c13-d7ce84b1001c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e235ef89-3592-4ca1-8c13-d7ce84b1001c
+    drug: omeprazole
+    section: drug_interactions
+    label_title: 'FDA label: Omeprazole (20261111)'
+    effective_time: '20261111'
+    quote: '…and mycophenolate mofetil). Patients treated with omeprazole and digoxin may need to be monitored for
+      increases in digoxin toxicity. (7.2 ) Clopidogrel: omeprazole decreases exposure to the active metabolite
+      of clopidogrel. (7.3 , 12.3 ) Clopidogrel: Omeprazole decreases exposure to the act…'
+    retrieved: '2026-11-27'
+- id: statin-strong-3a4
+  severity: critical
+  a:
+    label: simvastatin / lovastatin
+    ingredients:
+    - simvastatin
+    - lovastatin
+    atc:
+    - C10AA01
+    - C10AA02
+  b:
+    label: strong CYP3A4 inhibitors
+    ingredients:
+    - clarithromycin
+    - erythromycin
+    - itraconazole
+    - ketoconazole
+    - posaconazole
+    - voriconazole
+    - ritonavir
+    - cobicistat
+    - nefazodone
+    - telithromycin
+    - nelfinavir
+    atc: []
+  mechanism: 'Strong CYP3A4 inhibition raises simvastatin/lovastatin exposure many-fold: myopathy and rhabdomyolysis.'
+  management: Contraindicated. Hold the statin during the course or switch to a statin not dependent on CYP3A4 (pravastatin,
+    rosuvastatin).
+  citations:
+  - kind: openfda
+    id: c80b823c-b30f-0a9d-e053-2995a90a31e9
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c80b823c-b30f-0a9d-e053-2995a90a31e9
+    drug: simvastatin
+    section: contraindications
+    label_title: 'FDA label: Simvastatin (20261111)'
+    effective_time: '20261111'
+    quote: '4. CONTRAINDICATIONS Simvastatin tablets are contraindicated in the following conditions: Concomitant
+      use of strong CYP3A4 inhibitors (select azole anti-fungals, macrolide antibiotics, anti-viral medications,
+      and nefazodone) [see Drug Interactions (7.1) ]. Concomitant use…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 1d328f5d-73c1-4df7-a3df-71d0e0221181
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181
+    drug: clarithromycin
+    section: contraindications
+    label_title: 'FDA label: Clarithromycin (20261112)'
+    effective_time: '20261112'
+    quote: …c jaundice/hepatic dysfunction with use of clarithromycin (4.3) Colchicine in renal or hepatic impairment
+      (4.4) Lomitapide, lovastatin, and simvastatin (4.5) Ergot alkaloids (ergotamine or dihydroergotamine) (4.6)
+      Lurasidone (4.7) 4.1 Hypersensitivity Clarithromycin is contraindicated in pa…
+    retrieved: '2026-11-27'
+- id: simvastatin-gemfibrozil
+  severity: critical
+  a:
+    label: simvastatin
+    ingredients:
+    - simvastatin
+    atc:
+    - C10AA01
+  b:
+    label: gemfibrozil
+    ingredients:
+    - gemfibrozil
+    atc:
+    - C10AB04
+  mechanism: 'Gemfibrozil inhibits statin glucuronidation/OATP1B1 uptake: rhabdomyolysis.'
+  management: Contraindicated; use fenofibrate if a fibrate is needed.
+  citations:
+  - kind: openfda
+    id: c80b823c-b30f-0a9d-e053-2995a90a31e9
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c80b823c-b30f-0a9d-e053-2995a90a31e9
+    drug: simvastatin
+    section: contraindications
+    label_title: 'FDA label: Simvastatin (20261111)'
+    effective_time: '20261111'
+    quote: …macrolide antibiotics, anti-viral medications, and nefazodone) [see Drug Interactions (7.1) ]. Concomitant
+      use of cyclosporine, danazol or gemfibrozil [see Drug Interactions (7.1) ]. Acute liver failure or decompensated
+      cirrhosis [see Warnings and Precautions (5.3) ]. Hypersensitivity to s…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: cf32b795-bf42-4861-b273-06d27de3f21d
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cf32b795-bf42-4861-b273-06d27de3f21d
+    drug: gemfibrozil
+    section: contraindications
+    label_title: 'FDA label: Gemfibrozil (20260924)'
+    effective_time: '20260924'
+    quote: …iliary cirrhosis. Preexisting gallbladder disease (see WARNINGS ). Hypersensitivity to gemfibrozil.
+      Combination therapy of gemfibrozil with simvastatin (see WARNINGS and PRECAUTIONS ). Combination therapy of
+      gemfibrozil with repaglinide (see PRECAUTIONS ). Combination therapy of gemfibrozil…
+    retrieved: '2026-11-27'
+- id: simvastatin-amlodipine
+  severity: warn
+  a:
+    label: simvastatin
+    ingredients:
+    - simvastatin
+    atc:
+    - C10AA01
+  b:
+    label: amlodipine
+    ingredients:
+    - amlodipine
+    atc:
+    - C08CA01
+  mechanism: Amlodipine modestly inhibits CYP3A4, increasing simvastatin exposure and myopathy risk.
+  management: Do not exceed simvastatin 20 mg daily with amlodipine; consider atorvastatin or rosuvastatin.
+  citations:
+  - kind: openfda
+    id: c80b823c-b30f-0a9d-e053-2995a90a31e9
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c80b823c-b30f-0a9d-e053-2995a90a31e9
+    drug: simvastatin
+    section: drug_interactions
+    label_title: 'FDA label: Simvastatin (20261111)'
+    effective_time: '20261111'
+    quote: '…rvention: For patients taking verapamil, diltiazem, or dronedarone, do not exceed simvastatin 10 mg
+      daily . For patients taking amiodarone, amlodipine, or ranolazine, do not exceed simvastatin 20 mg daily [see
+      Dosage and Administration ( 2.5 )]. Lomitapide Clinical Impact: Simvastatin expo…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: d889c656-f024-4e18-b83c-68a7707945d8
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d889c656-f024-4e18-b83c-68a7707945d8
+    drug: amlodipine
+    section: drug_interactions
+    label_title: 'FDA label: Amlodipine Besylate (20261117)'
+    effective_time: '20261117'
+    quote: 7 DRUG INTERACTIONS • Do not exceed doses greater than 20 mg daily of simvastatin. ( 7.2 ) 7.1 Impact
+      of Other Drugs on Amlodipine CYP3A Inhibitors Co-administration with CYP3A inhibitors (moderate and strong)
+      results in…
+    retrieved: '2026-11-27'
+- id: simvastatin-amiodarone
+  severity: high
+  a:
+    label: simvastatin
+    ingredients:
+    - simvastatin
+    atc:
+    - C10AA01
+  b:
+    label: amiodarone
+    ingredients:
+    - amiodarone
+    - dronedarone
+    atc:
+    - C01BD01
+    - C01BD07
+  mechanism: 'Amiodarone inhibits CYP3A4: increased simvastatin exposure and myopathy/rhabdomyolysis.'
+  management: Do not exceed simvastatin 20 mg daily with amiodarone; consider an alternative statin.
+  citations:
+  - kind: openfda
+    id: c80b823c-b30f-0a9d-e053-2995a90a31e9
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c80b823c-b30f-0a9d-e053-2995a90a31e9
+    drug: simvastatin
+    section: drug_interactions
+    label_title: 'FDA label: Simvastatin (20261111)'
+    effective_time: '20261111'
+    quote: '…. Intervention: Concomitant use of cyclosporine, danazol, or gemfibrozil with simvastatin is contraindicated
+      [see Contraindications ( 4 )]. Amiodarone, Dronedarone, Ranolazine, or Calcium Channel Blockers Clinical Impact:
+      The risk of myopathy and rhabdomyolysis is increased by concomitant…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 5520f11d-968d-4f4f-bf57-d14369c0d746
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5520f11d-968d-4f4f-bf57-d14369c0d746
+    drug: amiodarone
+    section: drug_interactions
+    label_title: 'FDA label: Amiodarone Hydrochloride (20261110)'
+    effective_time: '20261110'
+    quote: …digoxin concentration. Reduce digoxin by half or discontinue. If continued, monitor for evidence of
+      toxicity. HMG-CoA Reductase Inhibitors simvastatin, lovastatin, atorvastatin Increased plasma concentration
+      of HMG- CoA reductase inhibitor. Limit the dose of lovastatin to 40 mg. Limit the…
+    retrieved: '2026-11-27'
+- id: methotrexate-trimethoprim
+  severity: critical
+  a:
+    label: methotrexate
+    ingredients:
+    - methotrexate
+    atc:
+    - L01BA01
+    - L04AX03
+  b:
+    label: trimethoprim (incl. sulfamethoxazole-trimethoprim)
+    ingredients:
+    - trimethoprim
+    - sulfamethoxazole
+    atc:
+    - J01EA01
+    - J01EE01
+  mechanism: 'Additive antifolate effect and reduced renal tubular secretion of methotrexate: pancytopenia, mucositis.'
+  management: Avoid co-prescription; choose a different antibiotic. If unavoidable, monitor CBC closely.
+  citations:
+  - kind: openfda
+    id: 41529314-b203-47f4-88dd-5aa57c74985f
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=41529314-b203-47f4-88dd-5aa57c74985f
+    drug: SULFAMETHOXAZOLE AND TRIMETHOPRIM
+    section: drug_interactions
+    label_title: 'FDA label: Sulfamethoxazole And Trimethoprim (20261110)'
+    effective_time: '20261110'
+    quote: …metabolic clearance rate by 27%. When administering these drugs concurrently, one should be alert for
+      possible excessive phenytoin effect. Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate
+      from plasma protein binding sites and can compete with the renal transport…
+    retrieved: '2026-11-27'
+- id: methotrexate-nsaid
+  severity: high
+  a:
+    label: methotrexate
+    ingredients:
+    - methotrexate
+    atc:
+    - L01BA01
+    - L04AX03
+  b:
+    label: NSAIDs
+    ingredients:
+    - ibuprofen
+    - naproxen
+    - diclofenac
+    - celecoxib
+    - meloxicam
+    - indomethacin
+    - ketorolac
+    - etodolac
+    - nabumetone
+    - piroxicam
+    - ketoprofen
+    - sulindac
+    - diflunisal
+    - oxaprozin
+    - flurbiprofen
+    - fenoprofen
+    - mefenamic acid
+    atc:
+    - M01A
+  mechanism: NSAIDs reduce renal clearance of methotrexate, increasing toxicity (marrow suppression, GI, renal).
+  management: Avoid with high-dose methotrexate; with low-dose regimens monitor CBC, creatinine and LFTs.
+  citations:
+  - kind: openfda
+    id: 8593f7fc-eabe-44ae-bb05-b3d7d408e4f7
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8593f7fc-eabe-44ae-bb05-b3d7d408e4f7
+    drug: methotrexate
+    section: drug_interactions
+    label_title: 'FDA label: Methotrexate (20261123)'
+    effective_time: '20261123'
+    quote: …tinal toxicity can occur with concomitant administration of methotrexate (primarily at high dose) and
+      nonsteroidal anti-inflammatory drugs (NSAIDs) Mercaptopurine Hepatotoxic products Weak acids (e.g., salicylates)
+      Nephrotoxic products Hematotoxic agents Nitrous Oxide Coadministration…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: a0861feb-87ff-473c-aa84-88343b1a592c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0861feb-87ff-473c-aa84-88343b1a592c
+    drug: ibuprofen
+    section: drug_interactions
+    label_title: 'FDA label: Ibuprofen (20261117)'
+    effective_time: '20261117'
+    quote: …should be observed carefully for signs of lithium toxicity. (Read circulars for lithium preparation
+      before use of such concurrent therapy). Methotrexate NSAIDs have been reported to competitively inhibit methotrexate
+      accumulation in rabbit kidney slices. This may indicate that they could enh…
+    retrieved: '2026-11-27'
+- id: metformin-contrast
+  severity: warn
+  a:
+    label: metformin
+    ingredients:
+    - metformin
+    atc:
+    - A10BA02
+  b:
+    label: iodinated contrast media
+    ingredients:
+    - iohexol
+    - iopamidol
+    - iodixanol
+    - ioversol
+    - iopromide
+    - iomeprol
+    atc:
+    - V08A
+  mechanism: Iodinated contrast can cause acute kidney injury, leading to metformin accumulation and lactic acidosis.
+  management: Hold metformin at the time of (or before) intravascular iodinated contrast in patients with eGFR 30-60,
+    liver disease, alcoholism or heart failure; re-check eGFR 48 h after and restart if stable.
+  citations:
+  - kind: openfda
+    id: ed31c155-9876-4140-afa7-5588f66b9e49
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ed31c155-9876-4140-afa7-5588f66b9e49
+    drug: metformin
+    section: warnings_and_cautions
+    label_title: 'FDA label: Metformin Hydrochloride (20261118)'
+    effective_time: '20261118'
+    quote: …ger patients. Assess renal function more frequently in elderly patients. Radiologic studies with contrast
+      - Administration of intravascular iodinated contrast agents in metformin-treated patients has led to an acute
+      decrease in renal function and the occurrence of lactic acidosis. Stop metformin h…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: ff9456ef-c45a-450d-9004-a684af2bcc59
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ff9456ef-c45a-450d-9004-a684af2bcc59
+    drug: iohexol
+    section: drug_interactions
+    label_title: 'FDA label: Iohexol (20260630)'
+    effective_time: '20260630'
+    quote: 7 DRUG INTERACTIONS 7.1 Drug-Drug Interactions Metformin In patients with renal impairment, metformin
+      can cause lactic acidosis. Iodinated contrast agents appear to increase the risk of metformin-…
+    retrieved: '2026-11-27'
+- id: digoxin-amiodarone
+  severity: high
+  a:
+    label: digoxin
+    ingredients:
+    - digoxin
+    atc:
+    - C01AA05
+  b:
+    label: amiodarone
+    ingredients:
+    - amiodarone
+    - dronedarone
+    atc:
+    - C01BD01
+    - C01BD07
+  mechanism: Amiodarone inhibits P-gp and renal/non-renal digoxin clearance; digoxin levels can double.
+  management: Reduce digoxin dose by ~50% when starting amiodarone and monitor serum digoxin levels.
+  citations:
+  - kind: openfda
+    id: 5520f11d-968d-4f4f-bf57-d14369c0d746
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5520f11d-968d-4f4f-bf57-d14369c0d746
+    drug: amiodarone
+    section: drug_interactions
+    label_title: 'FDA label: Amiodarone Hydrochloride (20261110)'
+    effective_time: '20261110'
+    quote: …hythmic by 30 to 50% for several days after transitioning to oral amiodarone. Evaluate continued need
+      for antiarrhythmic. Digoxin Increased digoxin concentration. Reduce digoxin by half or discontinue. If continued,
+      monitor for evidence of toxicity. HMG-CoA Reductase Inhibitors simvastatin, lovastati…
+    retrieved: '2026-11-27'
+- id: digoxin-verapamil
+  severity: high
+  a:
+    label: digoxin
+    ingredients:
+    - digoxin
+    atc:
+    - C01AA05
+  b:
+    label: verapamil / diltiazem
+    ingredients:
+    - verapamil
+    - diltiazem
+    atc:
+    - C08DA01
+    - C08DB01
+  mechanism: Verapamil (and diltiazem) inhibit P-gp, raising digoxin concentrations, and add AV-nodal depression.
+  management: Reduce digoxin dose, monitor levels, heart rate and ECG.
+  citations:
+  - kind: openfda
+    id: 60027309-1b7f-9c92-e063-6294a90a82d1
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=60027309-1b7f-9c92-e063-6294a90a82d1
+    drug: verapamil
+    section: drug_interactions
+    label_title: 'FDA label: Verapamil Hydrochloride (20261111)'
+    effective_time: '20261111'
+    quote: '…tenolol were given together. Digitalis: Clinical use of verapamil in digitalized patients has shown
+      the combination to be well tolerated if digoxin doses are properly adjusted. However, chronic verapamil treatment
+      can increase serum digoxin levels by 50% to 75% during the first week of…'
+    retrieved: '2026-11-27'
+- id: lithium-thiazide
+  severity: high
+  a:
+    label: lithium
+    ingredients:
+    - lithium carbonate
+    - lithium citrate
+    - lithium
+    atc:
+    - N05AN01
+  b:
+    label: thiazide diuretics
+    ingredients:
+    - hydrochlorothiazide
+    - chlorthalidone
+    - indapamide
+    - metolazone
+    - chlorothiazide
+    atc:
+    - C03AA
+    - C03BA
+  mechanism: 'Thiazides reduce renal lithium clearance (increased proximal reabsorption): lithium toxicity.'
+  management: Avoid or reduce lithium dose with close serum lithium monitoring.
+  citations:
+  - kind: openfda
+    id: 16ebe1f9-501d-468b-a37d-f6a46f8f32d1
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=16ebe1f9-501d-468b-a37d-f6a46f8f32d1
+    drug: lithium carbonate
+    section: drug_interactions
+    label_title: 'FDA label: Lithium Carbonate (20261016)'
+    effective_time: '20261016'
+    quote: 7 DRUG INTERACTIONS Diuretics, NSAID, renin-angiotensin system antagonists, or metronidazole may increase
+      lithium serum concentrations. Recommend frequent monitoring of…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 0789baef-3424-43ab-a3fb-4908172da565
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0789baef-3424-43ab-a3fb-4908172da565
+    drug: hydrochlorothiazide
+    section: drug_interactions
+    label_title: 'FDA label: Hydrochlorothiazide (20261116)'
+    effective_time: '20261116'
+    quote: '…clude their use. Skeletal muscle relaxants, nondepolarizing (e.g., tubocurarine): possible increased
+      responsiveness to the muscle relaxant. Lithium: generally should not be given with diuretics. Diuretic agents
+      reduce the renal clearance of lithium and greatly increase the risk of lithi…'
+    retrieved: '2026-11-27'
+- id: lithium-nsaid
+  severity: high
+  a:
+    label: lithium
+    ingredients:
+    - lithium carbonate
+    - lithium citrate
+    - lithium
+    atc:
+    - N05AN01
+  b:
+    label: NSAIDs
+    ingredients:
+    - ibuprofen
+    - naproxen
+    - diclofenac
+    - celecoxib
+    - meloxicam
+    - indomethacin
+    - ketorolac
+    - etodolac
+    - nabumetone
+    - piroxicam
+    - ketoprofen
+    - sulindac
+    - diflunisal
+    - oxaprozin
+    - flurbiprofen
+    - fenoprofen
+    - mefenamic acid
+    atc:
+    - M01A
+  mechanism: 'NSAIDs reduce renal prostaglandin synthesis and lithium clearance: increased lithium levels.'
+  management: Avoid; if necessary monitor serum lithium closely when starting or stopping the NSAID.
+  citations:
+  - kind: openfda
+    id: 16ebe1f9-501d-468b-a37d-f6a46f8f32d1
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=16ebe1f9-501d-468b-a37d-f6a46f8f32d1
+    drug: lithium carbonate
+    section: drug_interactions
+    label_title: 'FDA label: Lithium Carbonate (20261016)'
+    effective_time: '20261016'
+    quote: 7 DRUG INTERACTIONS Diuretics, NSAID, renin-angiotensin system antagonists, or metronidazole may increase
+      lithium serum concentrations. Recommend frequent monitoring of serum l…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: a0861feb-87ff-473c-aa84-88343b1a592c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0861feb-87ff-473c-aa84-88343b1a592c
+    drug: ibuprofen
+    section: drug_interactions
+    label_title: 'FDA label: Ibuprofen (20261117)'
+    effective_time: '20261117'
+    quote: …, the patient should be observed closely for signs of renal failure (see WARNINGS, Renal Effects ),
+      as well as to assure diuretic efficacy. Lithium Ibuprofen produced an elevation of plasma lithium levels and
+      a reduction in renal lithium clearance in a study of eleven normal volunteers.…
+    retrieved: '2026-11-27'
+- id: lithium-raas
+  severity: high
+  a:
+    label: lithium
+    ingredients:
+    - lithium carbonate
+    - lithium citrate
+    - lithium
+    atc:
+    - N05AN01
+  b:
+    label: ACE inhibitors / ARBs
+    ingredients:
+    - lisinopril
+    - enalapril
+    - ramipril
+    - benazepril
+    - captopril
+    - quinapril
+    - fosinopril
+    - perindopril
+    - trandolapril
+    - moexipril
+    - losartan
+    - valsartan
+    - irbesartan
+    - candesartan
+    - olmesartan
+    - telmisartan
+    - azilsartan
+    atc:
+    - C09A
+    - C09B
+    - C09C
+    - C09D
+  mechanism: 'ACE inhibitors/ARBs reduce lithium excretion: lithium toxicity.'
+  management: Monitor serum lithium frequently after initiation or dose change; consider dose reduction.
+  citations:
+  - kind: openfda
+    id: a33d860a-1e17-45b7-aede-51ab3223bebd
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a33d860a-1e17-45b7-aede-51ab3223bebd
+    drug: lisinopril
+    section: drug_interactions
+    label_title: 'FDA label: Lisinopril (20261116)'
+    effective_time: '20261116'
+    quote: '…efficacy ( 7.3 ) Dual inhibition of the renin-angiotensin system: Increased risk of renal impairment,
+      hypotension and hyperkalemia ( 7.4 ) Lithium: Symptoms of lithium toxicity ( 7.5 ) Gold: Nitritoid reactions
+      have been reported ( 7.6 ) Concomitant mTOR inhibitor or neprilysin inhibit…'
+    retrieved: '2026-11-27'
+- id: pde5-nitrate
+  severity: critical
+  a:
+    label: PDE5 inhibitors
+    ingredients:
+    - sildenafil
+    - tadalafil
+    - vardenafil
+    - avanafil
+    atc:
+    - G04BE03
+    - G04BE08
+    - G04BE09
+    - G04BE10
+  b:
+    label: nitrates
+    ingredients:
+    - nitroglycerin
+    - isosorbide mononitrate
+    - isosorbide dinitrate
+    - isosorbide
+    atc:
+    - C01DA
+  mechanism: 'Both increase cGMP-mediated vasodilation: profound, potentially fatal hypotension.'
+  management: Contraindicated. Do not give nitrates within 24 h of sildenafil/vardenafil or 48 h of tadalafil.
+  citations:
+  - kind: openfda
+    id: 5fa4920c-ec29-b879-e063-6294a90adcad
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5fa4920c-ec29-b879-e063-6294a90adcad
+    drug: sildenafil
+    section: contraindications
+    label_title: 'FDA label: Sildenafil (20261106)'
+    effective_time: '20261106'
+    quote: 4 CONTRAINDICATIONS • Administration of sildenafil tablets to patients using nitric oxide donors, such
+      as organic nitrates or organic nitrites in any form. Sildenafil tablets was shown to potentiate the hypotensive
+      effect of nitrates ( 4.1 , 7.1 , 12.2 ) • Known…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 5dbd638f-35b6-366c-e063-6294a90a5c5e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5dbd638f-35b6-366c-e063-6294a90a5c5e
+    drug: nitroglycerin
+    section: contraindications
+    label_title: 'FDA label: Nitroglycerin (20261013)'
+    effective_time: '20261013'
+    quote: 4 CONTRAINDICATIONS Use of phosphodiesterase type 5 (PDE-5) inhibitors, such as avanafil, sildenafil,
+      tadalafil, or vardenafil, or soluble guanylate cyclase (sGC) stimulators. (4.1, 7.1) Severe anemia (4.2) Increased
+      intracranial pressure (…
+    retrieved: '2026-11-27'
+- id: opioid-benzodiazepine
+  severity: critical
+  a:
+    label: opioids
+    ingredients:
+    - oxycodone
+    - hydrocodone
+    - morphine
+    - fentanyl
+    - hydromorphone
+    - tramadol
+    - codeine
+    - methadone
+    - tapentadol
+    - oxymorphone
+    - buprenorphine
+    - meperidine
+    atc:
+    - N02A
+    - N07BC
+  b:
+    label: benzodiazepines (and other CNS depressants)
+    ingredients:
+    - alprazolam
+    - lorazepam
+    - diazepam
+    - clonazepam
+    - temazepam
+    - chlordiazepoxide
+    - midazolam
+    - triazolam
+    - clorazepate
+    - oxazepam
+    atc:
+    - N05BA
+    - N05CD
+  mechanism: 'Additive CNS and respiratory depression (boxed warning): sedation, respiratory depression, coma, death.'
+  management: Avoid concurrent prescribing; if unavoidable, lowest doses and shortest duration, naloxone access,
+    monitor sedation and respiration.
+  citations:
+  - kind: openfda
+    id: aa7ac2bf-d9ed-445d-b394-4d3fe39780ca
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca
+    drug: oxycodone
+    section: boxed_warning
+    label_title: 'FDA label: Oxycodone Hydrochloride (20261105)'
+    effective_time: '20261105'
+    quote: …especially by children, can result in a fatal overdose of oxycodone [see Warnings and Precautions (5.2)
+      ]. Risks from Concomitant Use with Benzodiazepines or Other CNS Depressants Concomitant use of opioids with
+      benzodiazepines or other central nervous system (CNS) depressants, including alcoh…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 7538d0d0-346e-4c3e-8f7a-c1cac8ec8ed3
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7538d0d0-346e-4c3e-8f7a-c1cac8ec8ed3
+    drug: alprazolam
+    section: boxed_warning
+    label_title: 'FDA label: Alprazolam (20261116)'
+    effective_time: '20261116'
+    quote: 'WARNING: RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL
+      REACTIONS Concomitant use of benzodiazepines and opioids may result in profoun…'
+    retrieved: '2026-11-27'
+  - kind: pubmed
+    id: '26063215'
+    url: https://pubmed.ncbi.nlm.nih.gov/26063215/
+    title: 'Benzodiazepine prescribing patterns and deaths from drug overdose among US veterans receiving opioid
+      analgesics: case-cohort study.'
+    journal: BMJ
+    year: 2015
+    retrieved: '2026-11-27'
+- id: calcineurin-strong-3a4
+  severity: high
+  a:
+    label: tacrolimus / cyclosporine
+    ingredients:
+    - tacrolimus
+    - cyclosporine
+    atc:
+    - L04AD02
+    - L04AD01
+  b:
+    label: strong CYP3A4 inhibitors
+    ingredients:
+    - clarithromycin
+    - erythromycin
+    - itraconazole
+    - ketoconazole
+    - posaconazole
+    - voriconazole
+    - ritonavir
+    - cobicistat
+    - nefazodone
+    - telithromycin
+    - nelfinavir
+    atc: []
+  mechanism: 'Tacrolimus/cyclosporine are CYP3A4/P-gp substrates; strong inhibitors raise levels: nephrotoxicity,
+    neurotoxicity, QT prolongation.'
+  management: Avoid or reduce calcineurin-inhibitor dose with close trough-level monitoring.
+  citations:
+  - kind: openfda
+    id: 604576da-e234-a27f-e063-6294a90a6d8d
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=604576da-e234-a27f-e063-6294a90a6d8d
+    drug: tacrolimus
+    section: drug_interactions
+    label_title: 'FDA label: Tacrolimus (20261114)'
+    effective_time: '20261114'
+    quote: …tered tacrolimus exposures, or the other drug's known CYP3A inhibitor/inducer status. 2. High dose or
+      double strength grapefruit juice is a strong CYP3A inhibitor; low dose or single strength grapefruit juice
+      is a moderate CYP3A inhibitor. 3. Strong CYP3A inhibitor/inducer, based on reported effect on…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 1d328f5d-73c1-4df7-a3df-71d0e0221181
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181
+    drug: clarithromycin
+    section: drug_interactions
+    label_title: 'FDA label: Clarithromycin (20261112)'
+    effective_time: '20261112'
+    quote: '…ith Caution Cyclosporine: There have been spontaneous or published reports of CYP3A based interactions
+      of clarithromycin with cyclosporine. Tacrolimus Tacrolimus: There have been spontaneous or published reports
+      of CYP3A based interactions of clarithromycin with tacrolimus. Phosphodiestera…'
+    retrieved: '2026-11-27'
+- id: colchicine-strong-3a4
+  severity: critical
+  a:
+    label: colchicine
+    ingredients:
+    - colchicine
+    atc:
+    - M04AC01
+  b:
+    label: strong CYP3A4 / P-gp inhibitors
+    ingredients:
+    - clarithromycin
+    - ketoconazole
+    - itraconazole
+    - ritonavir
+    - cyclosporine
+    - posaconazole
+    - voriconazole
+    - cobicistat
+    atc: []
+  mechanism: 'Strong CYP3A4/P-gp inhibitors increase colchicine exposure: fatal colchicine toxicity reported, especially
+    with renal/hepatic impairment.'
+  management: Contraindicated with renal or hepatic impairment; otherwise reduce colchicine dose per label or choose
+    another agent.
+  citations:
+  - kind: openfda
+    id: 9e7c8f65-4722-4187-9014-8fa81eb5681e
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9e7c8f65-4722-4187-9014-8fa81eb5681e
+    drug: colchicine
+    section: contraindications
+    label_title: 'FDA label: Colchicine (20261111)'
+    effective_time: '20261111'
+    quote: 4 CONTRAINDICATIONS Patients with renal or hepatic impairment should not be given colchicine in conjunction
+      with P-gp or strong CYP3A4 inhibitors (this includes all protease inhibitors except fosamprenavir). In these
+      patients, life-threatening and fatal colchicine toxicity has been re…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 1d328f5d-73c1-4df7-a3df-71d0e0221181
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d328f5d-73c1-4df7-a3df-71d0e0221181
+    drug: clarithromycin
+    section: contraindications
+    label_title: 'FDA label: Clarithromycin (20261112)'
+    effective_time: '20261112'
+    quote: …any macrolide drug (4.1) Cisapride and pimozide (4.2) History of cholestatic jaundice/hepatic dysfunction
+      with use of clarithromycin (4.3) Colchicine in renal or hepatic impairment (4.4) Lomitapide, lovastatin, and
+      simvastatin (4.5) Ergot alkaloids (ergotamine or dihydroergotamine) (4.6)…
+    retrieved: '2026-11-27'
+- id: tizanidine-cyp1a2
+  severity: critical
+  a:
+    label: tizanidine
+    ingredients:
+    - tizanidine
+    atc:
+    - M03BX02
+  b:
+    label: ciprofloxacin / fluvoxamine (strong CYP1A2 inhibitors)
+    ingredients:
+    - ciprofloxacin
+    - fluvoxamine
+    atc:
+    - J01MA02
+    - N06AB08
+  mechanism: 'Ciprofloxacin and fluvoxamine are strong CYP1A2 inhibitors raising tizanidine exposure ~10-fold: hypotension,
+    sedation.'
+  management: Contraindicated; choose another antibiotic/antidepressant or muscle relaxant.
+  citations:
+  - kind: openfda
+    id: 25db7cc0-604c-3d6b-e063-6394a90a337f
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=25db7cc0-604c-3d6b-e063-6394a90a337f
+    drug: tizanidine
+    section: contraindications
+    label_title: 'FDA label: Tizanidine (20261113)'
+    effective_time: '20261113'
+    quote: 4 CONTRAINDICATIONS Tizanidine Tablets, USP is contraindicated in patientstaking potent inhibitors of
+      CYP1A2, such as fluvoxamine or ciprofloxacin [ see Drug Interactions (7.1 , 7.2 ) ]. Concomitant use with
+      potent inhibitors of CYP1A2, such as fluvoxamine or ciprofloxacin ( 4 , 5.5 ,…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    drug: ciprofloxacin
+    section: contraindications
+    label_title: 'FDA label: Ciprofloxacin (20261105)'
+    effective_time: '20261105'
+    quote: 4 CONTRAINDICATIONS Known hypersensitivity to Ciprofloxacin or other quinolones ( 4.1 , 5.6 , 5.7 ) Concomitant
+      administration with tizanidine ( 4.2 ) 4.1 Hypersensitivity Ciprofloxacin is contraindicated in persons with
+      a history of hypersensitivity to ciprofloxacin, any member of…
+    retrieved: '2026-11-27'
+- id: xanthine-oxidase-thiopurine
+  severity: critical
+  a:
+    label: allopurinol / febuxostat
+    ingredients:
+    - allopurinol
+    - febuxostat
+    atc:
+    - M04AA
+  b:
+    label: azathioprine / mercaptopurine
+    ingredients:
+    - azathioprine
+    - mercaptopurine
+    atc:
+    - L04AX01
+    - L01BB02
+  mechanism: Xanthine oxidase inactivates azathioprine/mercaptopurine; inhibition causes accumulation and severe
+    myelosuppression.
+  management: Avoid; if essential, reduce the thiopurine dose to one-third to one-quarter and monitor CBC closely.
+  citations:
+  - kind: openfda
+    id: 682dd8b8-fc6e-47c5-95b7-82d7ad96b750
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=682dd8b8-fc6e-47c5-95b7-82d7ad96b750
+    drug: allopurinol
+    section: drug_interactions
+    label_title: 'FDA label: Allopurinol (20261105)'
+    effective_time: '20261105'
+    quote: '…tions: bendamustine, thiazide diuretics, ampicillin and amoxicillin. ( 7.1 ) Capecitabine: Avoid concomitant
+      use. ( 7.2 ) Mercaptopurine or Azathioprine: Reduce mercaptopurine or azathioprine dose as recommended in
+      the respective prescribing information. ( 7.2 ) Pegloticase: Discontinue and…'
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: ceab8e8b-d022-4d0c-a552-cc5782446248
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ceab8e8b-d022-4d0c-a552-cc5782446248
+    drug: azathioprine
+    section: drug_interactions
+    label_title: 'FDA label: Azathioprine (20260921)'
+    effective_time: '20260921'
+    quote: '…teractions: Use with xanthine oxidase (XO) inhibitors : One of the pathways for inactivation of azathioprine
+      is inhibited by XO inhibitors (allopurinol or febuxostat). Patients receiving Azathioprine Tablets and allopurinol
+      concomitantly should have a dose reduction of Azathioprine Tablets,…'
+    retrieved: '2026-11-27'
+- id: beta-blocker-verapamil
+  severity: high
+  a:
+    label: beta-blockers
+    ingredients:
+    - metoprolol
+    - atenolol
+    - carvedilol
+    - propranolol
+    - bisoprolol
+    - nebivolol
+    - labetalol
+    - nadolol
+    atc:
+    - C07
+  b:
+    label: verapamil / diltiazem
+    ingredients:
+    - verapamil
+    - diltiazem
+    atc:
+    - C08DA01
+    - C08DB01
+  mechanism: 'Additive negative chronotropic/inotropic and AV-nodal effects: bradycardia, heart block, heart failure.'
+  management: Avoid the combination in heart failure or conduction disease; otherwise monitor heart rate, BP and
+    ECG.
+  citations:
+  - kind: openfda
+    id: 85a638c3-d53c-453d-935c-fcfd31372a45
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=85a638c3-d53c-453d-935c-fcfd31372a45
+    drug: metoprolol
+    section: drug_interactions
+    label_title: 'FDA label: Metoprolol Tartrate (20261120)'
+    effective_time: '20261120'
+    quote: ….2 ) CYP2D6 Inhibitors are likely to increase metoprolol concentration. ( 7.3 ) Concomitant use of glycosides,
+      clonidine, and diltiazem and verapamil with beta-blockers can increase the risk of bradycardia. ( 7.4 ) Beta-blockers
+      including metoprolol, may exacerbate the rebound hypertensio…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 60027309-1b7f-9c92-e063-6294a90a82d1
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=60027309-1b7f-9c92-e063-6294a90a82d1
+    drug: verapamil
+    section: drug_interactions
+    label_title: 'FDA label: Verapamil Hydrochloride (20261111)'
+    effective_time: '20261111'
+    quote: '…efruit juice may increase plasma levels of verapamil. Alcohol: Verapamil may increase blood alcohol
+      concentrations and prolong its effects. Beta-blockers: Controlled studies in small numbers of patients suggest
+      that the concomitant use of verapamil hydrochloride and oral beta-adrenergic block…'
+    retrieved: '2026-11-27'
+- id: k-sparing-k-supplement
+  severity: high
+  a:
+    label: potassium-sparing diuretics / MRAs
+    ingredients:
+    - spironolactone
+    - eplerenone
+    - amiloride
+    - triamterene
+    - finerenone
+    atc:
+    - C03DA
+    - C03DB
+  b:
+    label: potassium supplements
+    ingredients:
+    - potassium chloride
+    - potassium citrate
+    - potassium bicarbonate
+    atc:
+    - A12BA
+  mechanism: 'Potassium-sparing diuretics plus exogenous potassium: severe hyperkalaemia.'
+  management: Avoid potassium supplements with potassium-sparing diuretics unless documented hypokalaemia; monitor
+    potassium.
+  citations:
+  - kind: openfda
+    id: eb314e91-6dd5-4bdb-af35-5d147b20339c
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eb314e91-6dd5-4bdb-af35-5d147b20339c
+    drug: spironolactone
+    section: warnings_and_cautions
+    label_title: 'FDA label: Spironolactone (20261120)'
+    effective_time: '20261120'
+    quote: …rkalemia Spironolactone can cause hyperkalemia. This risk is increased by impaired renal function or
+      concomitant potassium supplementation, potassium-containing salt substitutes or drugs that increase potassium,
+      such as angiotensin converting enzyme inhibitors and angiotensin receptor blockers [see…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 730fcad2-e080-42b7-b52d-3dabab6209de
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=730fcad2-e080-42b7-b52d-3dabab6209de
+    drug: potassium chloride
+    section: contraindications
+    label_title: 'FDA label: Potassium Chloride (20261106)'
+    effective_time: '20261106'
+    quote: …h as diabetic acidosis, acute dehydration, extensive tissue breakdown as in severe burns, adrenal insufficiency,
+      or the administration of a potassium-sparing diuretic (e.g. spironolactone, triamterene, amiloride) (see OVERDOSAGE
+      ). Controlled-release formulations of potassium chloride have produced esopha…
+    retrieved: '2026-11-27'
+- id: theophylline-ciprofloxacin
+  severity: high
+  a:
+    label: theophylline
+    ingredients:
+    - theophylline
+    - aminophylline
+    atc:
+    - R03DA
+  b:
+    label: ciprofloxacin
+    ingredients:
+    - ciprofloxacin
+    atc:
+    - J01MA02
+  mechanism: 'Ciprofloxacin inhibits CYP1A2, raising theophylline levels: seizures, arrhythmias.'
+  management: Avoid or reduce theophylline dose and monitor serum levels.
+  citations:
+  - kind: openfda
+    id: b0d5d1cd-c79b-4229-929c-2eb3e4f43298
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b0d5d1cd-c79b-4229-929c-2eb3e4f43298
+    drug: theophylline
+    section: drug_interactions
+    label_title: 'FDA label: Theophylline (20260808)'
+    effective_time: '20260808'
+    quote: …pine Similar to aminoglutethimide. 30% decrease Cimetidine Decreases theophylline clearance by inhibiting
+      cytochrome P450 1A2. 70% increase Ciprofloxacin Similar to cimetidine. 40% increase Clarithromycin Similar
+      to erythromycin. 25% increase Diazepam Benzodiazepines increase CNS concentratio…
+    retrieved: '2026-11-27'
+  - kind: openfda
+    id: 74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    drug: ciprofloxacin
+    section: drug_interactions
+    label_title: 'FDA label: Ciprofloxacin (20261105)'
+    effective_time: '20261105'
+    quote: …iprofloxacin is contraindicated due to the potentiation of hypotensive and sedative effects of tizanidine
+      [ see Contraindications ( 4.2 ) ] Theophylline Avoid Use (Plasma Exposure Likely to be Increased and Prolonged)
+      Concurrent administration of Ciprofloxacin with theophylline may result in…
+    retrieved: '2026-11-27'
+- id: fluoroquinolone-antidiabetic
+  severity: warn
+  a:
+    label: fluoroquinolones
+    ingredients:
+    - ciprofloxacin
+    - levofloxacin
+    - moxifloxacin
+    - ofloxacin
+    atc:
+    - J01MA
+  b:
+    label: insulin / sulfonylureas
+    ingredients:
+    - insulin
+    - insulin isophane
+    - insulin regular
+    - insulin glargine
+    - insulin lispro
+    - insulin aspart
+    - glipizide
+    - glyburide
+    - glimepiride
+    atc:
+    - A10A
+    - A10BB
+  mechanism: Fluoroquinolones cause dysglycaemia (both hypo- and hyperglycaemia), most often with insulin or sulfonylureas.
+  management: Monitor blood glucose closely; consider an alternative antibiotic in older or renally impaired patients.
+  citations:
+  - kind: openfda
+    id: 74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=74e2dd24-5c6e-4dde-a2ab-f2d2e61734d8
+    drug: ciprofloxacin
+    section: drug_interactions
+    label_title: 'FDA label: Ciprofloxacin (20261105)'
+    effective_time: '20261105'
+    quote: …ricyclic antidepressants, macrolides, antipsychotics) [see Warnings and Precautions ( 5.11 ) and Use
+      in Specific Populations ( 8.5 )]. Oral antidiabetic drugs Use with caution Glucose-lowering effect potentiated
+      Hypoglycemia sometimes severe has been reported when Ciprofloxacin and oral anti…
+    retrieved: '2026-11-27'
