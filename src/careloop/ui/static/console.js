@@ -306,7 +306,7 @@ async function playbooksPage() {
         pb.active_for_days ? [h("dt", { text: "Active for" }), h("dd", { text: `${pb.active_for_days} days` })] : null),
       adopt, out);
   });
-  clear(main, h("div", { class: "page-head" }, h("h1", { text: "Playbooks" }), h("span", { class: "grow hint", text: "Markdown playbooks under playbooks/; adopt patient-scoped ones per patient." })),
+  clear(main, h("div", { class: "page-head" }, h("h1", { text: "Playbooks" }), h("span", { class: "grow hint", text: "Markdown playbooks under skills/; adopt patient-scoped ones per patient." })),
     h("div", { class: "cards" }, cards));
 }
 
