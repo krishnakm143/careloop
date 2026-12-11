@@ -240,7 +240,7 @@ def screen_renal(summary: PatientSummary | None, refs: list[MedRef], deps: Agent
     stale = age_in_days(obs.date)
     if stale is not None and stale > STALE_EGFR_DAYS and renal_meds:
         findings.append(Finding(
-            severity="warn" if hits else "info", title=f"Latest eGFR is older than {STALE_EGFR_DAYS} days",
+            severity="warn" if hits else "info", title="Latest eGFR is more than a year old",
             detail=f"eGFR {fmt_value(obs.value, obs.unit)} on {(obs.date or '')[:10]}; renal dosing was checked against this value.",
             evidence=[obs_ref(obs), *[m.source for m, _ in renal_meds if m.source]], category="monitoring",
             recommendation="Repeat creatinine/eGFR to confirm current kidney function.",
