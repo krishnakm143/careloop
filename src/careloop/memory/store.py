@@ -30,7 +30,7 @@ log = logging.getLogger(__name__)
 
 _PATIENT_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 MEMORY_KINDS = (
-    "buffer", "longterm", "goals", "heartbeat", "playbooks", "outbox", "subagents", "settings", "conversations",
+    "buffer", "longterm", "goals", "heartbeat", "playbooks", "outbox", "subagents", "settings", "conversations", "agents",
 )
 
 
