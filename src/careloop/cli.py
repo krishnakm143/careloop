@@ -1,4 +1,4 @@
-"""`careloop` command line: serve | worker | chat | evaluate | mcp."""
+"""`careloop` command line: serve | worker | chat | evaluate | mcp | migrate | seed."""
 from __future__ import annotations
 
 import argparse
@@ -137,6 +137,9 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("rest", nargs=argparse.REMAINDER)
     m = sub.add_parser("mcp", help="run the clinical MCP server (passthrough to careloop.mcp_server)")
     m.add_argument("rest", nargs=argparse.REMAINDER)
+    from careloop.cli_ops import add_parsers
+
+    add_parsers(sub)  # migrate | seed
     return ap
 
 
@@ -164,6 +167,10 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_chat_main(args.patient, args.role))
     if args.command == "evaluate":
         return _evaluate(args)
+    if args.command in {"migrate", "seed"}:
+        from careloop.cli_ops import run
+
+        return run(args)
     return _mcp(args)
 
 

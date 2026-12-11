@@ -1,0 +1,39 @@
+# VCS / CI
+.git
+.github
+
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+/dist/
+/build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+junit*.xml
+
+# Local config and state: never bake secrets or databases into an image
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+.cache/
+
+# Not needed at runtime (the package, skills and data are copied explicitly)
+/tests/
+/docs/
+NOTES.md
+Makefile
+docker-compose*.yml
+Dockerfile
+.dockerignore
+.DS_Store
+.idea/
+.vscode/

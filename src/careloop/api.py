@@ -433,6 +433,11 @@ def create_app(runtime: Runtime | None = None, *, settings: Settings | None = No
             raise HTTPException(404, "task not found")
         return task.model_dump(mode="json")
 
+    # -- web UI (static console + patient chat; the pages call the API above with a bearer token) --
+    from careloop.ui import mount_ui
+
+    mount_ui(app)
+
     return app
 
 

@@ -1,0 +1,160 @@
+# CareLoop: api + worker + Postgres (pgvector).  Decision support only; not a medical device.
+#
+#   cp .env.example .env        # then edit; `make up` does this for you
+#   docker compose up -d --build
+#   docker compose --profile fhir up -d    # + HAPI FHIR server (see the note on the hapi service)
+#   docker compose --profile mcp up -d     # + clinical tools as an MCP server over streamable HTTP
+#
+# Settings come from .env (compose interpolation); nothing secret is committed. Ports are bound to
+# 127.0.0.1 on purpose: the default dev bearer tokens are public, so put a reverse proxy with TLS in
+# front and set real CARELOOP_*_TOKEN values before exposing this anywhere.
+
+name: careloop
+
+x-careloop-image: &careloop-image
+  image: ${CARELOOP_IMAGE:-careloop:local}
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+x-careloop-env: &careloop-env
+  CARELOOP_ENV: ${CARELOOP_ENV:-dev}
+  CARELOOP_LOG_LEVEL: ${CARELOOP_LOG_LEVEL:-INFO}
+  CARELOOP_TZ: ${CARELOOP_TZ:-Asia/Kolkata}
+  CARELOOP_CORS_ORIGINS: ${CARELOOP_CORS_ORIGINS:-http://localhost:8000}
+  CARELOOP_HEARTBEAT_MINUTES: ${CARELOOP_HEARTBEAT_MINUTES:-60}
+  CARELOOP_CONSOLIDATION_CRON: ${CARELOOP_CONSOLIDATION_CRON:-0 2 * * *}
+  CARELOOP_CLINICIAN_TOKEN: ${CARELOOP_CLINICIAN_TOKEN:-}
+  CARELOOP_ADMIN_TOKEN: ${CARELOOP_ADMIN_TOKEN:-}
+  CARELOOP_PATIENT_TOKENS: ${CARELOOP_PATIENT_TOKENS:-}
+  LLM_OFFLINE: ${LLM_OFFLINE:-}
+  LLM_PROVIDER: ${LLM_PROVIDER:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  NCBI_API_KEY: ${NCBI_API_KEY:-}
+  FHIR_BASE_URL: ${FHIR_BASE_URL:-}
+  CARELOOP_TOOLS: ${CARELOOP_TOOLS:-inprocess}
+  CARELOOP_MCP_URL: ${CARELOOP_MCP_URL:-}
+
+x-careloop-db: &careloop-db
+  DATABASE_URL: postgresql://${POSTGRES_USER:-careloop}:${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-careloop}
+
+x-careloop-volumes: &careloop-volumes
+  - careloop-cache:/var/cache/careloop
+  - careloop-overlay:/var/lib/careloop/overlay
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-careloop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-careloop}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # One-shot: wait for Postgres, migrate (advisory-locked, idempotent), optionally seed demo goals.
+  # api and worker wait for it, so first-time setup never races. Set CARELOOP_SEED=1 in .env to seed.
+  migrate:
+    <<: *careloop-image
+    command: ["prepare"]
+    restart: "no"
+    environment:
+      <<: [*careloop-env, *careloop-db]
+      CARELOOP_SEED: ${CARELOOP_SEED:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *careloop-image
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: [*careloop-env, *careloop-db]
+      CARELOOP_AUTO_MIGRATE: "0" # the migrate service already did it
+    volumes: *careloop-volumes
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # healthcheck is defined in the image (GET /health)
+
+  worker:
+    <<: *careloop-image
+    command: ["careloop", "worker"]
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: [*careloop-env, *careloop-db]
+      CARELOOP_AUTO_MIGRATE: "0"
+    volumes: *careloop-volumes
+    healthcheck:
+      disable: true # no HTTP port; the image healthcheck targets the api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # ----------------------------------------------------------------------------- profile: mcp
+  # The clinical tools (FHIR, RxNorm, openFDA, PubMed, trials, curated knowledge) as an MCP server over
+  # streamable HTTP at http://localhost:8765/mcp. To make api and worker call it instead of in-process
+  # tools, set in .env:   CARELOOP_TOOLS=mcp   CARELOOP_MCP_URL=http://mcp:8765/mcp
+  mcp:
+    <<: *careloop-image
+    profiles: ["mcp"]
+    command: ["python", "-m", "careloop.mcp_server", "--http", "--host", "0.0.0.0", "--port", "8765"]
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: *careloop-env
+    volumes: *careloop-volumes
+    ports:
+      - "127.0.0.1:${MCP_PORT:-8765}:8765"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), 3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ----------------------------------------------------------------------------- profile: fhir
+  # HAPI FHIR R4 server for running CareLoop against a "real" FHIR endpoint instead of the bundled files.
+  #   1. docker compose --profile fhir up -d hapi fhir-seed     (fhir-seed loads data/synthea, then exits)
+  #   2. set FHIR_BASE_URL=http://hapi:8080/fhir in .env, then `docker compose up -d` to recreate api/worker
+  # The bundles are loaded by `careloop seed --fhir-url`: the shared organisations/practitioners batch
+  # first, then each patient's transaction bundle (patients already present are skipped, so it is
+  # re-runnable). HAPI keeps its data in its embedded H2 database inside the container; recreating
+  # the container empties it, and re-running fhir-seed restores it. Pin a released tag in production.
+  hapi:
+    image: hapiproject/hapi:latest
+    profiles: ["fhir"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HAPI_PORT:-8090}:8080"
+
+  fhir-seed:
+    <<: *careloop-image
+    profiles: ["fhir"]
+    command: ["careloop", "seed", "--no-goals", "--fhir-url", "http://hapi:8080/fhir"]
+    restart: "no"
+    environment:
+      CARELOOP_LOG_LEVEL: WARNING
+    depends_on:
+      hapi:
+        condition: service_started
+
+volumes:
+  pgdata:
+  careloop-cache:
+  careloop-overlay:
