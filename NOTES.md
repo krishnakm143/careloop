@@ -132,3 +132,14 @@ cross-checked against the raw bundles for all 12 patients (age, latest HbA1c/eGF
 source ids); the remote FHIR backend with paging; RxNorm brand, misspelling and combination cases;
 openFDA sections; PubMed parsing; trials eligibility split; knowledge schema and citation coverage; MCP
 tool listing plus in-memory and stdio round trips; and transport parity.
+
+## Negative / cross-patient testing (tests/security/test_negative_cross.py)
+Abuse-case suite: cross-patient reads/writes (summary, conversation, outbox, goals, memory), patient tokens on
+clinician/admin routes, hostile patient ids (traversal, SQL-ish, oversized, NUL), malformed/forged credentials,
+bad payloads, double approval decisions, injection attempts through chat, red-flag negation, PHI in audit/metrics.
+Defects found and fixed by it:
+- "not breathing", "stopped breathing", "collapsed", "not responding" did not escalate ("not" was read as a negation
+  of "breathing"). Added arrest-type emergent rules.
+- "My mother had a stroke last year; I feel fine" escalated as a current stroke. Family history is now recognised only
+  with an explicit historical marker AND no present-tense/self marker; a relative with symptoms now, or the patient's own
+  history, still escalates (safe default). Known accepted false positive: "I'm not breathing through my nose".

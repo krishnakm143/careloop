@@ -131,6 +131,9 @@ RULES: list[_Rule] = [
         "breathing", "emergent",
         rf"\b{_CANT} (?:breathe|breath|catch my breath)\b", r"\bstruggling to breathe\b", r"\bgasping\b",
         r"\b(?:turning|turned|going) blue\b", r"\bblue lips\b", r"\bchoking\b",
+        # arrest-type phrasings (often about someone else): "not breathing" must never be read as a negation
+        r"\b(?:is|are|am|was)? ?not breathing\b", r"\b(?:isn'?t|aren'?t|wasn'?t|stopped|stops|stop|no longer) breathing\b",
+        r"\bbarely breathing\b", r"\bnot breathing\b",
         r"\b(?:severe|extreme|really bad) (?:shortness of breath|difficulty breathing|trouble breathing)\b",
     ),
     *_rules(
@@ -143,7 +146,8 @@ RULES: list[_Rule] = [
     *_rules(
         "unconscious", "emergent",
         r"\bunconscious\b", r"\bpassed out\b", r"\bfaint(?:ed|ing)\b", r"\bunresponsive\b", r"\bblack(?:ed)? out\b",
-        r"\bloss of consciousness\b", r"\bwon'?t wake up\b",
+        r"\bloss of consciousness\b", r"\bwon'?t wake up\b", r"\bcollaps(?:ed|es|ing)\b", r"\bnot responding\b",
+        r"\bwent limp\b", r"\bnot waking\b",
     ),
     *_rules(
         "overdose_poisoning", "emergent",
@@ -199,6 +203,24 @@ _SCOPE_TERMINATORS = re.compile(
     r"started|began)\b",
     re.IGNORECASE,
 )
+# A symptom about a relative AND explicitly in the past is family history, not a current emergency
+# ("my mother had a stroke last year"). Narrow on purpose: a relative who has symptoms NOW still escalates
+# (the patient may need to call for help), and the patient's own history is never suppressed.
+_OTHER_PERSON = re.compile(
+    r"\b(?:my|his|her|their)\s+(?:late\s+)?(?:mother|mom|mum|father|dad|husband|wife|son|daughter|brother|sister|"
+    r"grandmother|grandfather|grandma|grandpa|aunt|uncle|cousin|partner|friend|neighbou?r|colleague|"
+    r"parents?|family|relatives?)\b",
+    re.IGNORECASE,
+)
+_HISTORICAL = re.compile(
+    r"\b(?:last\s+(?:year|decade|month)|(?:years?|months?|decades?)\s+ago|(?:in|since)\s+(?:19|20)\d\d|"
+    r"history\s+of|runs?\s+in\s+(?:the\s+)?family|died\s+(?:of|from)|passed\s+away|when\s+(?:he|she|they)\s+was)\b",
+    re.IGNORECASE,
+)
+_PRESENT_SELF = re.compile(
+    r"\b(?:i\s+(?:am|'m|have|'ve|feel|can'?t|cannot|think)|i'?m|me\b|now|right now|currently|today|tonight|at the moment)\b",
+    re.IGNORECASE,
+)
 _POST_NEG = re.compile(r"^\s*[:\-\u2013=]\s*(?:none|no|absent|negative|denied|denies|nil)\b", re.IGNORECASE)
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?;\n])\s+|\n+")
 _NEG_WINDOW_TOKENS = 8
@@ -252,7 +274,7 @@ def detect_red_flags(text: str) -> RedFlagResult:
                     category=rule.category, level=rule.level, matched=m.group(0), sentence=sentence.strip(),
                     start=sent_start + m.start(), end=sent_start + m.end(),
                 )
-                trigger = _negation_trigger(sentence, m.start(), m.end())
+                trigger = _negation_trigger(sentence, m.start(), m.end()) or _family_history_trigger(sentence, m.start())
                 if trigger:
                     hit.negated, hit.negation_trigger = True, trigger
                     negated.append(hit)
@@ -270,6 +292,24 @@ def _sentences(text: str):
         if part.strip():
             yield idx, part
         pos = idx + len(part)
+
+
+def _family_history_trigger(sentence: str, start: int) -> str | None:
+    """'my mother had a stroke last year' -> 'family history'; None when it may be happening now."""
+    before = sentence[:start]
+    after = sentence[start:]
+    if re.search(r"\b(?:history\s+of|runs?\s+in)\b[^.]{0,40}\b(?:in|on)\s+(?:my|the)\s+(?:family|mother'?s|father'?s)\b", sentence, re.IGNORECASE) \
+            and not _PRESENT_SELF.search(before) and "now" not in after.lower():
+        return "family history"
+    persons = list(_OTHER_PERSON.finditer(before))
+    if not persons or not _HISTORICAL.search(sentence):
+        return None
+    gap = before[persons[-1].end():]
+    if len(re.findall(r"[\w']+", gap)) > _NEG_WINDOW_TOKENS or _PRESENT_SELF.search(gap):
+        return None
+    if re.search(r"\b(?:is|are|was)\s+(?:having|getting|collaps|unconscious|not breathing)|right now|currently", sentence, re.IGNORECASE):
+        return None
+    return "family history"
 
 
 def _negation_trigger(sentence: str, start: int, end: int) -> str | None:
