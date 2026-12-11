@@ -156,6 +156,10 @@ async def build_runtime(
     approvals = ApprovalService(repo, audit, store=handle.store)
     registry = registry or build_default_registry()
     subagents = SubagentRunner(store=handle.store, audit=audit)
+    if "evidence" in registry:  # the PubMed researcher ships with the evidence agent
+        from careloop.agents.evidence import register_subagents as register_evidence_subagents
+
+        register_evidence_subagents(subagents)
     supervisor = Supervisor(registry=registry, store=handle.store, approvals=approvals, audit=audit, tools=tools, llm=llm,
                             checkpointer=checkpointer, metrics=metrics, subagents=subagents,
                             agent_timeout_s=settings.agent_timeout_s)
