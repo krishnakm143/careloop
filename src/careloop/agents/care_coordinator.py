@@ -187,17 +187,15 @@ def save_reminder(ctx, store: Any) -> dict[str, Any]:
         except Exception:
             saved = False
     refs = [med_ref(m) for m in meds]
-    what = ", ".join(f"{short_name(m)} {cite_refs([med_ref(m)])}" for m in meds) or "this"
     timing = f" ({reminder['when']})" if reminder["when"] else ""
-    if saved:
-        answer = (f"I've noted your reminder request for {what}{timing}. Your care team can see it and will set it up "
-                  "with you.")
+    if saved:  # the reply repeats no medicine: it carries no clinical content, so it needs no approval
+        answer = f"I've noted your reminder request{timing}. Your care team can see it and will set it up with you."
     else:
         answer = "I couldn't save that reminder just now. I've let your care team know."
     finding = Finding(severity="info", category="reminder", title="Reminder requested",
                       detail=f"Patient asked: \"{msg[:200]}\"", evidence=refs or [SourceRef(kind="memory", id=f"chat:{ctx.run_id}",
                                                                                      label=msg[:200])])
-    return {"answer": answer, "refs": refs, "findings": [finding], "approval": False, "reminder": reminder if saved else None}
+    return {"answer": answer, "refs": [], "findings": [finding], "approval": False, "reminder": reminder if saved else None}
 
 
 def explain_care_plan(ctx) -> dict[str, Any]:
