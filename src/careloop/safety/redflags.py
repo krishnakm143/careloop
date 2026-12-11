@@ -74,6 +74,10 @@ ESCALATION_MESSAGES: dict[str, str] = {
     "head_injury": f"A fall with a blow to the head should be checked soon. {_URGENT} {_ALERTED}",
     "high_fever": f"A high fever should be checked soon. {_URGENT} {_ALERTED}",
     "abnormal_vital": f"The reading you shared is outside the usual range. {_URGENT} {_ALERTED}",
+    "dehydration": f"Being unable to keep fluids down, or vomiting or diarrhoea with dizziness, should be checked soon. {_URGENT} {_ALERTED}",
+    "urinary_infection": f"Urine symptoms with a fever can mean a kidney infection and should be checked soon. {_URGENT} {_ALERTED}",
+    "drug_reaction": f"A new rash after starting a medicine can be a reaction and should be checked soon. {_URGENT} {_ALERTED}",
+    "palpitations": f"A racing or pounding heartbeat that doesn't settle should be checked soon. {_URGENT} {_ALERTED}",
 }
 
 # Highest priority first: decides which fixed message is shown when several categories match.
@@ -81,7 +85,8 @@ _CATEGORY_PRIORITY = [
     "suicidal_ideation", "homicidal_ideation", "cardiac", "stroke", "anaphylaxis", "breathing",
     "unconscious", "seizure", "overdose_poisoning", "bleeding", "severe_headache", "critical_vital",
     "breathing_urgent", "gi_bleeding", "confusion", "abdominal_pain", "dvt_signs", "head_injury",
-    "heart_failure_weight", "high_fever", "wound_infection", "abnormal_vital",
+    "heart_failure_weight", "palpitations", "dehydration", "urinary_infection", "drug_reaction", "high_fever",
+    "wound_infection", "abnormal_vital",
 ]
 
 
@@ -120,6 +125,9 @@ RULES: list[_Rule] = [
         r"\b(?:sudden )?(?:numbness|weakness) (?:on|in|of) (?:one|my (?:left|right)) side\b",
         r"\bone side of (?:my )?(?:face|body) (?:is |feels )?(?:numb|weak|drooping)\b", r"\bstroke\b",
         r"\bsudden (?:vision loss|loss of vision|blindness)\b", r"\btrouble (?:speaking|talking)\b",
+        r"\bsudden(?:ly)?,? (?:went |gone |going |became |feel(?:s|ing)? )?(?:weak|numb)\w*\b",
+        r"\b(?:weak|numb)\w* (?:in|of) (?:my )?(?:left|right) (?:arm|leg|hand|side)\b[^.]{0,30}\b(?:and|&) (?:my )?(?:arm|leg|face)\b",
+        rf"\b{_CANT} feel (?:my )?(?:(?:left|right) )?(?:arms?|legs?|face|one side|side)\b",
     ),
     *_rules(
         "anaphylaxis", "emergent",
@@ -141,6 +149,7 @@ RULES: list[_Rule] = [
         r"\b(?:bleeding|blood) (?:won'?t|will not|doesn'?t|does not|isn'?t going to) stop\b", r"\bheavy bleeding\b",
         r"\b(?:coughing|vomiting|throwing) up blood\b", r"\bvomit(?:ing)? blood\b", r"\bbleeding (?:a lot|heavily|badly)\b",
         r"\bhaemorrhag\w*|\bhemorrhag\w*",
+        r"\b(?:a lot of|lots of|large amounts? of|so much) blood\b(?! (?:pressure|sugar|tests?|work|draws?|results?|glucose))",
     ),
     *_rules("seizure", "emergent", r"\bseizur\w*", r"\bconvuls\w*", r"\bfitting\b"),
     *_rules(
@@ -151,7 +160,10 @@ RULES: list[_Rule] = [
     ),
     *_rules(
         "overdose_poisoning", "emergent",
-        r"\boverdos\w*", r"\btook (?:too many|a lot of|all (?:of )?my) (?:pills|tablets|medicines?|medications?)\b",
+        r"\boverdos\w*",
+        r"\btook (?:too many|a lot of|all (?:of )?my) (?:pills|tablets|medicines?|medications?)\b",
+        r"\btook (?:too many|a lot of|the whole|an entire)(?: [\w-]+){0,2} (?:pills|tablets|medicines?|medications?|meds|bottle|packet|pack)\b",
+        r"\b(?:pills|tablets|medicines?|medications?|meds)\b[^.]{0,30}\bon purpose\b",
         r"\b(?:drank|swallowed) (?:bleach|poison|antifreeze|detergent)\b", r"\bpoison(?:ed|ing)\b(?! ivy| oak)",
     ),
     *_rules(
@@ -182,6 +194,26 @@ RULES: list[_Rule] = [
     ),
     *_rules("head_injury", "urgent", r"\b(?:hit|banged|bumped) (?:my |his |her )?head\b"),
     *_rules("high_fever", "urgent", r"\bhigh fever\b"),
+    *_rules(
+        "dehydration", "urgent",
+        rf"\b{_CANT} keep (?:anything|food|water|fluids|liquids|drinks?) down\b",
+        r"\b(?:vomiting|throwing up|being sick)\b[^.]{0,20}\b(?:all day|all night|non-?stop|for (?:hours|days))\b",
+        r"\b(?:diarrh\w*|vomit\w*|throwing up)\b[^.]{0,50}\b(?:dizzy|light-?headed)\b",
+    ),
+    *_rules(
+        "urinary_infection", "urgent",
+        r"\b(?:burning|stings?|stinging|pain(?:ful)?)\b[^.]{0,20}\b(?:pee|peeing|urinat\w*|wee)\b[^.]{0,40}\b(?:fever|chills|temperature)\b",
+    ),
+    *_rules(
+        "drug_reaction", "urgent",
+        r"\brash\b[^.]{0,40}\b(?:after|since) (?:starting|taking|i started|the new)\b[^.]{0,30}"
+        r"\b(?:antibiotics?|medicines?|medications?|pills?|tablets?|\w+cillin)\b",
+    ),
+    *_rules(
+        "palpitations", "urgent",
+        r"\bheart (?:is |keeps |has been |was )?(?:racing|pounding|fluttering|beating (?:really |very )?fast)\b",
+        r"\bpalpitations?\b",
+    ),
 ]
 
 # ----------------------------------------------------------------------------- negation lexicon
@@ -338,6 +370,10 @@ _BP = re.compile(r"\b(?:bp|blood pressure|pressure)\b[^\d\n]{0,20}(\d{2,3})\s*(?
 _GLUCOSE = re.compile(r"\b(?:blood sugar|sugar|glucose|bg|bgl|cbg)\b[^\d\n]{0,20}(\d{2,3}(?:\.\d)?)\s*(mmol|mg)?", re.IGNORECASE)
 _SPO2 = re.compile(r"\b(?:oxygen|o2|spo2|sats|saturation)\b[^\d\n]{0,20}(\d{2,3})\s*%?", re.IGNORECASE)
 _TEMP = re.compile(r"\b(?:fever|temp(?:erature)?)\b[^\d\n]{0,15}(\d{2,3}(?:\.\d)?)\s*(?:°|deg(?:rees)?)?\s*([cf])?\b", re.IGNORECASE)
+_HTN_SYMPTOMS = re.compile(
+    r"\b(?:headache|chest pain|blurr\w* vision|vision|confus\w*|short(?:ness)? of breath|weak\w*|numb\w*|nosebleed)\b",
+    re.IGNORECASE,
+)
 _WEIGHT_GAIN = re.compile(r"\b(?:gained|gain of|up)\s+(\d+(?:\.\d)?)\s*(lbs?|pounds|kgs?|kilos?)\b", re.IGNORECASE)
 
 
@@ -352,14 +388,17 @@ def _vital_hits(sentence: str, offset: int) -> list[RedFlagHit]:
 
     for m in _BP.finditer(sentence):
         sys_, dia = int(m.group(1)), int(m.group(2))
-        if sys_ >= 180 or dia >= 120 or sys_ < 90:
+        symptomatic = any(not _negation_trigger(sentence, sm.start(), sm.end()) for sm in _HTN_SYMPTOMS.finditer(sentence))
+        if (sys_ >= 180 or dia >= 120) and symptomatic:
+            add("critical_vital", "emergent", m)  # severe hypertension with symptoms: possible emergency
+        elif sys_ >= 180 or dia >= 120 or sys_ < 90:
             add("abnormal_vital", "urgent", m)
     for m in _GLUCOSE.finditer(sentence):
         val, unit = float(m.group(1)), (m.group(2) or "").lower()
         mgdl = val * 18 if unit == "mmol" or (not unit and val < 35) else val
         if mgdl < 54:
             add("critical_vital", "emergent", m)
-        elif mgdl > 400:
+        elif mgdl > 300:  # usual sick-day "call your care team" threshold
             add("abnormal_vital", "urgent", m)
     for m in _SPO2.finditer(sentence):
         val = int(m.group(1))
