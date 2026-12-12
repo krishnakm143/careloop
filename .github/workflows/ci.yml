@@ -1,0 +1,108 @@
+# Lint, offline tests and an eval smoke run. No API keys or network services are needed:
+# LLM_OFFLINE=1 uses the deterministic paths and CARELOOP_FIXTURES=replay the recorded HTTP fixtures.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LLM_OFFLINE: "1"
+  CARELOOP_FIXTURES: replay
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - name: ruff check
+        run: make lint PYTHON=python
+      - name: import order and format gate
+        run: make format-check PYTHON=python
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - name: offline test suite (Postgres tests skip without DATABASE_URL)
+        run: make test PYTHON=python ARGS="-ra"
+
+  eval-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - name: eval smoke (hard gates; exits non-zero if one fails)
+        shell: bash
+        run: careloop evaluate --smoke --json eval-smoke.json | tee eval-smoke.md
+      - name: publish eval table
+        if: always()
+        run: cat eval-smoke.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-smoke
+          path: eval-smoke.json
+          if-no-files-found: ignore
+
+  postgres:
+    # Non-blocking until it has a green run: exercises the pgvector store, Postgres checkpointer and audit tests.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: careloop-test
+          POSTGRES_DB: careloop
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d careloop"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:careloop-test@localhost:5432/careloop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: python scripts/wait_for_db.py --timeout 60
+      - name: tests marked postgres
+        run: python -m pytest -q -m postgres -ra

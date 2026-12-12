@@ -132,3 +132,25 @@ def test_subagent_endpoints(client):
     got = client.get(f"/patients/pat-a/subagents/{task.json()['id']}", headers=H["clin"])
     assert got.status_code == 200
     assert client.get(f"/patients/pat-b/subagents/{task.json()['id']}", headers=H["clin"]).status_code == 404
+
+
+@pytest.mark.parametrize("page", ["/console", "/chat/pat-a"])
+def test_ui_pages_reference_only_served_assets(client, page):
+    """Every script and stylesheet a UI page links must exist (console.js/chat.js were once missing)."""
+    import re
+
+    res = client.get(page)
+    assert res.status_code == 200 and "Content-Security-Policy" in res.headers
+    assets = re.findall(r'(?:src|href)="(/static/ui/[^"]+)"', res.text)
+    assert any(a.endswith(".js") for a in assets)
+    for asset in assets:
+        assert client.get(asset).status_code == 200, asset
+
+
+def test_ui_modules_import_only_existing_files(client):
+    import re
+
+    for name in ("console.js", "chat.js", "patient.js", "results.js", "core.js"):
+        src = client.get(f"/static/ui/{name}").text
+        for dep in re.findall(r'from "\./([^"]+)"', src):
+            assert client.get(f"/static/ui/{dep}").status_code == 200, f"{name} -> {dep}"

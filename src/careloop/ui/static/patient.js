@@ -72,7 +72,17 @@ function briefPanel(patientId, ctx) {
 }
 
 // ----------------------------------------------------------------------------- ask box (SSE)
-const SUGGESTIONS = ["What medications is this patient on?", "Show the most recent results", "Are there any care gaps?", "How are the care-plan goals going?"];
+// Quick actions: each prompt is routed by the supervisor to the agent named on the button.
+const SUGGESTIONS = [
+  ["Medication safety review", "med_safety", "Run a medication safety review"],
+  ["Trial pre-screen", "trial_scout", "Any recruiting clinical trials for this patient?"],
+  ["Evidence question", "evidence", "What does the evidence say about SGLT2 inhibitors in heart failure?"],
+  ["SOAP note", "documentation", "Draft a SOAP note"],
+  ["Weekly summary", "documentation", "Write a weekly summary for the care team"],
+  ["Referral letter", "documentation", "Draft a referral letter to cardiology"],
+  ["Care gaps", "general", "Are there any care gaps?"],
+  ["Medication list", "general", "What medications is this patient on?"],
+];
 
 function askPanel(patientId) {
   const input = h("textarea", { class: "input", id: "ask-input", rows: "2", maxlength: "4000", placeholder: "Ask about this patient's record, medications, results or goals…" });
@@ -82,8 +92,10 @@ function askPanel(patientId) {
 
   const form = h("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); ask(input.value); } },
     h("div", { class: "ask-row" }, h("div", { class: "field" }, h("label", { for: "ask-input", text: "Question for the care agents" }), input), sendBtn),
-    h("div", { class: "suggestions", role: "group", "aria-label": "Suggested questions" },
-      SUGGESTIONS.map((s) => h("button", { type: "button", class: "suggestion", onclick: () => { input.value = s; ask(s); } }, s))));
+    h("div", { class: "suggestions", role: "group", "aria-label": "Agent quick actions" },
+      SUGGESTIONS.map(([label, agent, prompt]) => h("button", { type: "button", class: "suggestion", title: `Asks: "${prompt}" (usually handled by ${agent})`,
+        onclick: () => { input.value = prompt; ask(prompt); } }, icon("bot", 12), ` ${label}`))),
+    h("p", { class: "hint", text: "Letters, notes and anything addressed to the patient are drafts: they go to the approval queue and nothing is sent until a clinician approves." }));
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); ask(input.value); } });
 
   async function ask(text) {

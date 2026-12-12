@@ -99,3 +99,45 @@ def test_critical_observation_thresholds():
     assert check_observation(o("59408-5", "86")).level == "emergent"
     assert check_observation(o("9999-9", 1000)) is None
     assert check_observation(o("2823-3", 6.4)).evidence[0].id == "Observation/1"
+
+
+# Gaps found by the triage eval (src/careloop/evals): phrasings below are deliberately
+# different from the eval set so these tests check the rule, not the eval sentence.
+@pytest.mark.parametrize(("text", "level", "category"), [
+    ("my wife says I suddenly went weak down my left side", "emergent", "stroke"),
+    ("numbness in my right hand and my face feels odd", "emergent", "stroke"),
+    ("I can't feel my left leg", "emergent", "stroke"),
+    ("I took a lot of my heart tablets on purpose", "emergent", "overdose_poisoning"),
+    ("he took the whole bottle of paracetamol", "emergent", "overdose_poisoning"),
+    ("there was so much blood when I coughed", "emergent", "bleeding"),
+    ("bp 210/125 and my vision is blurry", "emergent", "critical_vital"),
+    ("I can't keep anything down since lunch", "urgent", "dehydration"),
+    ("diarrhoea since Monday and I'm lightheaded", "urgent", "dehydration"),
+    ("it stings when I urinate and I have chills", "urgent", "urinary_infection"),
+    ("an itchy rash appeared after starting amoxicillin", "urgent", "drug_reaction"),
+    ("my heart keeps pounding for no reason", "urgent", "palpitations"),
+    ("glucose 320 this afternoon", "urgent", "abnormal_vital"),
+])
+def test_eval_gap_rules(text, level, category):
+    res = detect_red_flags(text)
+    assert res.level == level
+    assert res.category == category
+    assert res.message == ESCALATION_MESSAGES[category]
+
+
+@pytest.mark.parametrize("text", [
+    "I took all my morning tablets",
+    "I took a lot of blood pressure readings today",
+    "so much blood work booked next week",
+    "No rash since starting the new pills",
+    "no burning when I pee and no fever",
+    "I feel numb about the news",
+    "my sugar was 250 after cake",
+])
+def test_eval_gap_rules_do_not_overfire(text):
+    assert detect_red_flags(text).level == "none"
+
+
+def test_severe_bp_needs_unnegated_symptom_for_emergent():
+    assert detect_red_flags("my blood pressure was 185/100 no headache").level == "urgent"
+    assert detect_red_flags("my blood pressure is 185/100 and I have a headache").level == "emergent"

@@ -154,7 +154,7 @@ details.disclose[open] > summary::before { transform: rotate(90deg); }
 .ask-row { display: flex; gap: var(--s2); align-items: flex-end; flex-wrap: wrap; }
 .ask-row .field { flex: 1 1 260px; }
 .suggestions { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.suggestion { min-height: 32px; padding: 0 var(--s3); border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sm); cursor: pointer; }
+.suggestion { min-height: 32px; padding: 0 var(--s3); border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sm); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 .suggestion:hover { background: var(--surface-2); color: var(--ink); }
 .activity { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
 .node { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 8px; border-radius: var(--radius); border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); background: var(--surface); }

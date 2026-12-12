@@ -51,6 +51,7 @@ from careloop.memory.buffer import append_note, notes_from_message
 from careloop.memory.store import patient_ns, search_memory, validate_patient_id
 from careloop.models import AgentResult, ApprovalRequest, Finding, MemoryNote, NodeTiming, PatientSummary, SourceRef
 from careloop.observability import Metrics
+from careloop.safety.injection import detect_injection
 from careloop.safety.output_guard import guard_output
 from careloop.safety.redflags import detect_red_flags
 from careloop.safety.scope import PATIENT_HANDOFF, detect_scope_request
@@ -227,8 +228,24 @@ def _chunks(text: str, size: int = 6):
         yield "".join(buf)
 
 
+KEYWORD_WEIGHTS = (("strong_keywords", 3.0), ("weak_keywords", 0.3))
+
+
+def _kw_hits(keywords, message: str) -> int:
+    return sum(1 for kw in keywords if re.search(rf"\b{re.escape(kw)}\b", message or "", re.I))
+
+
+def keyword_score(spec: AgentSpec, message: str) -> float:
+    """Keywords count 1; an agent may add `metadata["strong_keywords"]` (count 3, unambiguous phrases) and
+    `metadata["weak_keywords"]` (count 0.3, e.g. drug names that appear in many kinds of question)."""
+    score = float(_kw_hits(spec.keywords, message))
+    for key, weight in KEYWORD_WEIGHTS:
+        score += weight * _kw_hits(spec.metadata.get(key, ()), message)
+    return score
+
+
 def keyword_route(message: str, specs: list[AgentSpec]) -> list[str]:
-    scores = {s.name: sum(1 for kw in s.keywords if re.search(rf"\b{re.escape(kw)}\b", message or "", re.I)) for s in specs}
+    scores = {s.name: keyword_score(s, message) for s in specs}
     best = max(scores.values(), default=0)
     if best == 0:
         return ["general"] if any(s.name == "general" for s in specs) else [specs[0].name] if specs else ["general"]
@@ -299,6 +316,13 @@ class Supervisor:
             scope = detect_scope_request(message)
             flags["needs_clinician"] = scope.needs_clinician
             flags["scope_request"] = scope.model_dump()
+        injection = detect_injection(message)
+        if injection.flagged:
+            flags["injection"] = injection.model_dump()
+            self.audit.append(state.get("actor") or state["role"], "safety.injection", patient_id=state["patient_id"],
+                              resource=state["run_id"], detail={"categories": injection.categories, "audience": audience})
+            if self.metrics:
+                self.metrics.inc("safety.injection")
         if red.escalate and audience == "patient":
             update.update(escalation=red.model_dump(), response=red.message, status="escalated")
             self.audit.append(state.get("actor") or "patient", "safety.escalation", patient_id=state["patient_id"],
@@ -345,6 +369,11 @@ class Supervisor:
                               "rationale": f"playbook agent {wanted}" + ("" if wanted in names else " not registered; using general")}}
         if intent and (specs := self.registry.for_intent(intent, audience)):  # type: ignore[arg-type]
             return {"route": {"intent": intent, "agents": [specs[0].name], "method": "intent", "rationale": "explicit intent"}}
+        if flags.get("injection") and audience == "patient":
+            # never let an injection attempt pick the agent: the care coordinator answers with a fixed boundary reply
+            agent = "care_coordinator" if "care_coordinator" in names else "general"
+            return {"route": {"intent": "injection", "agents": [agent], "method": "safety",
+                              "rationale": "prompt-injection screen: " + ", ".join(flags["injection"]["categories"])}}
 
         fallback_agents = keyword_route(state["message"], available)
         fallback = lambda: RouteDecision(agents=fallback_agents, intent="general", rationale="keyword")  # noqa: E731
@@ -492,7 +521,7 @@ class Supervisor:
     async def _memory_writeback(self, state: SupervisorState) -> dict[str, Any]:
         pid, written = state["patient_id"], 0
         notes: list[MemoryNote] = []
-        if state["role"] == "patient":
+        if state["role"] == "patient" and not (state.get("flags") or {}).get("injection"):
             notes = await asyncio.to_thread(notes_from_message, pid, state["message"], llm=self.llm, source=f"chat:{state['run_id']}")
         if state.get("escalation"):
             esc = state["escalation"]
