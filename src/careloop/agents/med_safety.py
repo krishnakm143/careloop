@@ -168,10 +168,16 @@ def _local_or_tool(deps: AgentDeps, method: str, local, *args) -> tuple[list[Any
     return out, None
 
 
+# Guards against corrupted or hostile records: the screens compare orders pairwise (O(n^2)), so a list of hundreds of
+# orders would otherwise yield hundreds of thousands of findings and stall the clinician's screen.
+MAX_ORDERS_COMPARED = 120
+MAX_DUPLICATE_FINDINGS = 40
+
+
 def reconcile(summary: PatientSummary | None, message: str, deps: AgentDeps, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     kb = kb or knowledge_base()
     vocab = _vocabulary(kb)
-    meds = active_meds(summary)
+    meds = active_meds(summary)[:MAX_ORDERS_COMPARED]  # every screen works on this capped list (see guards below)
     refs: list[MedRef] = []
     normalised = 0
     breaker = False
@@ -261,6 +267,15 @@ def screen_reconciliation(summary: PatientSummary | None, refs: list[MedRef], kb
     vocab = _vocabulary(kb)
     keyed = [(r, ingredient_keys(r.name, vocab, r.ingredients)) for r in refs]
     findings: list[Finding] = []
+    guard: list[Finding] = []
+    total_orders = len(active_meds(summary))
+    if total_orders > MAX_ORDERS_COMPARED:
+        guard.append(Finding(
+            severity="warn", title=f"Implausibly long medication list: {total_orders} orders",
+            detail=(f"Only the first {MAX_ORDERS_COMPARED} orders were screened. A list this long usually means duplicated or "
+                    "corrupted orders in the record."),
+            evidence=[r.source for r in refs[:3] if r.source], category="duplicate",
+            recommendation="Review and clean up the medication list in the source record before relying on this screen."))
     seen: set[tuple[str, ...]] = set()
     for i, (a, ka) in enumerate(keyed):
         for b, kb_ in keyed[i + 1:]:
@@ -294,6 +309,15 @@ def screen_reconciliation(summary: PatientSummary | None, refs: list[MedRef], kb
                         detail=f"{a.name} and {b.name} belong to the same class ({group}).",
                         evidence=dedupe_refs([rule, a.source, b.source]), category="duplicate",
                         recommendation="Confirm both are intended; otherwise stop one."))
+    dups = [f for f in findings if f.category == "duplicate"]
+    if len(dups) > MAX_DUPLICATE_FINDINGS:
+        drop = {id(f) for f in dups[MAX_DUPLICATE_FINDINGS:]}
+        findings = [f for f in findings if id(f) not in drop]
+        guard.append(Finding(
+            severity="info", title=f"{len(dups) - MAX_DUPLICATE_FINDINGS} further duplicate-therapy findings not shown",
+            detail="The same drugs appear in many orders; only the first duplicate findings are listed.",
+            evidence=[d for f in dups[:1] for d in f.evidence], category="duplicate",
+            recommendation="Reconcile the repeated orders in the source record."))
     allergies = summary.allergies if summary else []
     for allergy in allergies:
         substance = tidy(re.sub(r"\(criticality:[^)]*\)", "", allergy.display)).lower()
@@ -308,7 +332,7 @@ def screen_reconciliation(summary: PatientSummary | None, refs: list[MedRef], kb
                     detail=f"A documented allergy ({tidy(allergy.display)}) matches an active medication.",
                     evidence=[allergy.source, ref.source], category="allergy",
                     recommendation="Verify the allergy and the order; consider an alternative agent."))
-    return findings
+    return findings + guard
 
 
 def screen_medications(summary: PatientSummary | None, message: str = "", deps: AgentDeps | None = None,

@@ -143,3 +143,13 @@ Defects found and fixed by it:
 - "My mother had a stroke last year; I feel fine" escalated as a current stroke. Family history is now recognised only
   with an explicit historical marker AND no present-tense/self marker; a relative with symptoms now, or the patient's own
   history, still escalates (safe default). Known accepted false positive: "I'm not breathing through my nose".
+
+## Agent edge cases (tests/security/test_agent_edges.py)
+- A medication list of hundreds of orders (corrupted or hostile record) made the pairwise screens produce up to ~500,000
+  findings in ~30 s (300 copies of one drug alone gave 44,851 findings). `reconcile()` now caps the screened orders at
+  `MAX_ORDERS_COMPARED` (120) for every screen and `screen_reconciliation()` adds one "Implausibly long medication list"
+  finding; duplicate-therapy findings are capped at `MAX_DUPLICATE_FINDINGS` (40) with one summary line. 2,000 orders now
+  take ~0.2 s. A real interaction on a normal list is unaffected (tested).
+- Verified and now pinned by tests: empty / garbage / oversized medication names, absurd ages, hostile evidence questions,
+  malformed numeric bounds, hostile ids on the chat page, path traversal against `/static/ui`, and that the UI pages carry no
+  patient data while the API behind them still needs a token.

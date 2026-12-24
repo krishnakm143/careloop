@@ -123,8 +123,11 @@ set real tokens; with no tokens configured the built-in dev tokens are used, and
 start). Set `GROQ_API_KEY` or `ANTHROPIC_API_KEY` to enable the LLM steps; without either, everything runs on the
 deterministic paths.
 
-Tests on this branch: **402 passed, 33 skipped** with `make test` (the skipped tests need `DATABASE_URL` or live API
-access with `CARELOOP_LIVE=1`); before this branch it was 324 passed, 33 skipped. `ruff check .` is clean.
+Tests: **456 passed, 33 skipped** with `make test` (the skipped tests need `DATABASE_URL` or live API access with
+`CARELOOP_LIVE=1`); **483 passed, 6 skipped** against Postgres + pgvector. `ruff check .` is clean and every file parses on
+Python 3.11. About 170 of these are negative and abuse tests under `tests/security/`: cross-patient reads and writes,
+role misuse, forged credentials, hostile ids and payloads, double approval decisions, prompt injection, red-flag
+negation, PHI in the audit log, oversized medication lists and path traversal against the static UI.
 
 ## Not done yet
 
